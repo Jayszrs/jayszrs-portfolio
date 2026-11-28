@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
-const filmUrl = "/media/tur-portofolio.mp4";
+const filmUrl = "/media/tur-portofolio.mp4?v=reference54";
 
 export default function PortfolioIntro() {
   const player = useRef(null);
@@ -59,7 +59,7 @@ export default function PortfolioIntro() {
         <video
           ref={player}
           src={filmUrl}
-          poster="/media/tur-portofolio.webp"
+          poster="/media/tur-portofolio.webp?v=reference54"
           width="1920"
           height="1080"
           className="block aspect-video w-full rounded-xl border border-neutral-500/40 bg-neutral-950 sm:rounded-2xl"
