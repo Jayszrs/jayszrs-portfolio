@@ -31,16 +31,33 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
   useEffect(() => {
     let frame = 0;
     let idle = 0;
+    let previousY = Math.max(0, window.scrollY);
+    let turnY = previousY;
+    let direction = 0;
     const root = document.documentElement;
+    const bar = header.current;
     const endScroll = () => {
       delete root.dataset.scrollActive;
       document.dispatchEvent(new Event("portfolio:scrollactivity"));
     };
     const update = () => {
       frame = 0;
+      const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(window.scrollY, maxY));
       const wasScrolled = root.dataset.scrolled === "true";
-      const scrolled = window.scrollY > (wasScrolled ? 100 : 130);
+      const scrolled = y > (wasScrolled ? 100 : 130);
       if (scrolled !== wasScrolled || root.dataset.scrolled === undefined) root.dataset.scrolled = String(scrolled);
+      const nextDirection = Math.sign(y - previousY);
+      if (nextDirection && direction !== nextDirection) {
+        turnY = previousY;
+        direction = nextDirection;
+      }
+      previousY = y;
+      if (y <= 80 || (direction < 0 && turnY - y > 12)) {
+        delete bar.dataset.headroomHidden;
+      } else if (direction > 0 && y > 135 && y - turnY > 22) {
+        bar.dataset.headroomHidden = "true";
+      }
     };
     const onScroll = () => {
       if (root.dataset.scrollActive !== "true") {
@@ -53,8 +70,8 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); clearTimeout(idle); delete root.dataset.scrolled; endScroll(); };
-  }, []);
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); clearTimeout(idle); delete root.dataset.scrolled; delete bar.dataset.headroomHidden; endScroll(); };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
