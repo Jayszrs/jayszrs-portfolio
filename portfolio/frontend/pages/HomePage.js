@@ -1,6 +1,7 @@
 import { readContent } from "@/backend/lib/content";
 import Navbar from "@/frontend/components/Navbar";
 import Hero from "@/frontend/components/Hero";
+import PortfolioIntro from "@/frontend/components/PortfolioIntro";
 import About from "@/frontend/components/About";
 import LazyHomeSections from "@/frontend/components/LazyHomeSections";
 import SocialHub from "@/frontend/components/DeferredSocialHub";
@@ -139,6 +140,7 @@ export default async function Home() {
     <main className="relative">
       <JsonLd content={content} />
       <Navbar brandName={content.profile.brandName} fullName={content.profile.fullName} cvUrl={content.profile.cvUrl} />
+      <PortfolioIntro />
       <Hero profile={content.profile} />
       <SocialHub socials={content.profile.socials} highlights={content.profile.socialHighlights} identity={{ name: content.profile.fullName, role: content.profile.role, location: content.profile.location, photo: profileHeroImages(content.profile)[0] }} />
       <About about={content.about} section={content.sections.about} />
