@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Github, Linkedin, Instagram, ArrowUpRight, Download, Eye, Star } from "lucide-react";
+import { Github, Linkedin, Instagram, ArrowUpRight, Download, Eye, Star, Play } from "lucide-react";
 import Link from "next/link";
 import LanyardCard from "./LanyardCard";
 import MediaPreview from "./MediaPreview";
@@ -18,7 +18,7 @@ export default function Hero({ profile }) {
   const links = [["linkedin", "LinkedIn", Linkedin], ["github", "GitHub", Github], ["instagram", "Instagram", Instagram], ["tiktok", "TikTok", TikTokIcon]];
 
   return (
-    <section id="beranda" className="section-pad relative pb-16 pt-28 sm:pb-20 sm:pt-32">
+    <section id="beranda" tabIndex={-1} className="section-pad relative pb-16 pt-28 sm:pb-20 sm:pt-32">
       <div className="mx-auto grid max-w-7xl items-center gap-6 lg:min-h-[640px] lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
         <div className="min-w-0 py-5 sm:py-10">
           <h1 className="max-w-3xl text-balance font-display text-[clamp(2.65rem,5.2vw,4.6rem)] font-medium leading-[1.08] tracking-[-0.035em] text-ink">{profile.fullName}</h1>
@@ -36,6 +36,7 @@ export default function Hero({ profile }) {
             <Link href="/kontak" prefetch={false} className="glass-pill inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink transition hover:border-emerald/40">Kontak Saya</Link>
             <Link href="/#rating" prefetch={false} onClick={(event) => { event.preventDefault(); window.history.pushState(null, "", "/#rating"); scrollToTarget("rating"); }} className="glass-pill inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink transition hover:border-emerald/40">Rating <Star size={16} /></Link>
           </div>
+          <button type="button" onClick={() => window.dispatchEvent(new Event("portfolio:play-film"))} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-deep hover:underline"><Play size={15} aria-hidden="true" />Tonton film portofolio</button>
           {resumeUrl && <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
             <button type="button" onClick={() => setResumePreview(true)} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><Eye size={16} />Lihat CV</button>
             <a href={resumeUrl} download className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><Download size={16} />Unduh CV</a>

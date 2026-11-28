@@ -97,9 +97,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" data-theme="dark" className={jakarta.variable} suppressHydrationWarning>
+    <html lang="id" data-theme="light" className={jakarta.variable} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#050506" />
+        <meta name="theme-color" content="#f4f9fb" />
       </head>
       <body className="bg-paper text-ink font-body antialiased">
         <DeferredLanguageSwitcher />

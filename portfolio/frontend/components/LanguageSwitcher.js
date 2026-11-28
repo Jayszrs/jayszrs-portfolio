@@ -12,6 +12,10 @@ const LANGUAGES = [
 
 const DICTIONARY = {
   en: {
+    "Tonton film portofolio": "Watch the portfolio film",
+    "Film pembuka portofolio": "Portfolio introduction film",
+    "Lewati film dan buka portofolio": "Skip the film and open the portfolio",
+    "Aktifkan suara": "Turn sound on",
     "Jeda musik": "Pause music",
     "Putar musik": "Play music",
     "Sedang diputar": "Playing",
@@ -160,6 +164,10 @@ const DICTIONARY = {
     "Offline": "Offline",
   },
   ja: {
+    "Tonton film portofolio": "ポートフォリオ動画を見る",
+    "Film pembuka portofolio": "ポートフォリオ紹介動画",
+    "Lewati film dan buka portofolio": "動画をスキップしてポートフォリオを開く",
+    "Aktifkan suara": "音声をオンにする",
     "Jeda musik": "音楽を一時停止",
     "Putar musik": "音楽を再生",
     "Sedang diputar": "再生中",
@@ -307,6 +315,10 @@ const DICTIONARY = {
     "Offline": "オフライン",
   },
   fr: {
+    "Tonton film portofolio": "Voir le film du portfolio",
+    "Film pembuka portofolio": "Film de présentation du portfolio",
+    "Lewati film dan buka portofolio": "Passer le film et ouvrir le portfolio",
+    "Aktifkan suara": "Activer le son",
     "Jeda musik": "Mettre en pause",
     "Putar musik": "Lire la musique",
     "Sedang diputar": "Lecture en cours",
