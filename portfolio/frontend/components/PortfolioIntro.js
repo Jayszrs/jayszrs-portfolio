@@ -5,7 +5,7 @@ import { Volume2 } from "lucide-react";
 import styles from "./PortfolioIntro.module.css";
 
 const filmBase = "/media/tur-portofolio";
-const version = "orange-noir";
+const version = "white-orange";
 const portraitQuery = "(orientation: portrait)";
 const mediaUrl = (portrait, extension) => `${filmBase}${portrait ? "-vertikal" : ""}.${extension}?v=${version}`;
 
@@ -53,6 +53,7 @@ export default function PortfolioIntro() {
       video.muted = false;
       setNeedsSound(false);
       modal.showModal();
+      modal.focus({ preventScroll: true });
       selectFilm();
     }
     function closed() {
@@ -102,6 +103,7 @@ export default function PortfolioIntro() {
           <video ref={player} playsInline preload="none" disablePictureInPicture
             onEnded={() => dialog.current?.close()} onError={() => { if (dialog.current?.open) dialog.current.close(); }}
             onVolumeChange={(event) => setNeedsSound(event.currentTarget.muted)} />
+          <span className={styles.skip} aria-hidden="true">Lewati film <span>↵</span></span>
         </button>
         {needsSound && <button type="button" className={styles.sound} onClick={() => {
           player.current.muted = false;

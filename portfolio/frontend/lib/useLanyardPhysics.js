@@ -127,7 +127,9 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       if (event.key === "Home") { event.preventDefault(); reset(); }
     };
     const initializeFabric = () => {
-      fabric = createLanyardFabric(canvas);
+      fabric = createLanyardFabric(canvas, () => {
+        if (simulation) draw();
+      });
       if (measuredWidth && measuredHeight && fabric) {
         fabric.resize(measuredWidth, measuredHeight);
         draw(true);
@@ -135,6 +137,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
     };
     const loseFabric = (event) => {
       event.preventDefault();
+      fabric?.dispose();
       fabric = null;
       delete root.dataset.fabricRenderer;
     };

@@ -92,18 +92,7 @@ export default function LanyardCard({ profile }) {
         aria-label="Kartu profil interaktif"
         aria-describedby={`${clipId}-help`}
       >
-        <svg className="lanyard-clasp" viewBox="0 0 64 110" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={clipId} x1="14" y1="0" x2="53" y2="102" gradientUnits="userSpaceOnUse"><stop stopColor="#767d87" /><stop offset=".28" stopColor="#f8fafc" /><stop offset=".45" stopColor="#9ba1aa" /><stop offset=".67" stopColor="#e1e5ea" /><stop offset="1" stopColor="#616873" /></linearGradient>
-            <linearGradient id={`${clipId}-buckle`} x1="15" y1="0" x2="50" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#e2e4e9" /><stop offset=".4" stopColor="#777c85" /><stop offset="1" stopColor="#282c33" /></linearGradient>
-          </defs>
-          <path d="M16 3h32v28c0 7-5 12-12 12h-8c-7 0-12-5-12-12V3Z" fill={`url(#${clipId}-buckle)`} stroke="#bec2cb" strokeWidth="1.1" />
-          <path d="M19 7h26M20 10h24" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-          <rect x="25" y="17" width="14" height="15" rx="5" fill="#292d34" stroke="#e0e4ee" strokeWidth="1" />
-          <path d="M27 41h10v16H27z" fill={`url(#${clipId})`} stroke="#777e88" />
-          <path d="M32 51c-11 0-18 8-18 19v15c0 12 8 21 18 21s18-9 18-21V77H40v9c0 6-3 10-8 10s-8-4-8-10V70c0-6 3-9 8-9 3 0 6 2 7 5l9-4c-3-7-8-11-16-11Z" fill={`url(#${clipId})`} stroke="#777e88" strokeWidth="1.2" />
-          <path d="M44 64v21" stroke="#535b65" strokeWidth="4" strokeLinecap="round" /><path d="M42 64v19" stroke="#eef1f5" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+        <img className="lanyard-clasp" src="/lanyard-clasp.webp" width="288" height="512" alt="" aria-hidden="true" draggable={false} />
         <div aria-hidden="true" className="lanyard-slot" />
         <div className="badge-print-header" data-no-translate>
           <img src="/icon.svg" width="24" height="24" alt="" aria-hidden="true" />

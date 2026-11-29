@@ -17,9 +17,14 @@
 `;
 
 const fragmentSource = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+#else
   precision mediump float;
+#endif
   varying vec3 vNormal;
   varying vec3 vCloth;
+  uniform sampler2D uWeave;
   void main() {
     vec3 normal = normalize(vNormal);
     vec3 key = normalize(vec3(-0.38, -0.54, 0.75));
@@ -34,18 +39,16 @@ const fragmentSource = `
     float selvage = 1.0 - smoothstep(0.30, 1.15, min(across, 18.0 - across));
     float stitching = smoothstep(.8, 1.12, min(across, 18.0 - across))
       * (1.0 - smoothstep(1.36, 1.72, min(across, 18.0 - across)));
-    vec3 outside = vec3(0.96, 0.955, 0.93);
-    vec3 inside = vec3(0.72, 0.72, 0.70);
+    vec3 pigment = texture2D(uWeave, vec2(across / 18.0, along / 43.0)).rgb;
+    vec3 outside = pigment * vec3(.99, .985, .985);
+    vec3 inside = mix(vec3(.76, .75, .73), pigment, .24);
     vec3 cloth = mix(inside, outside, vCloth.z);
-    float printLine = 1.0 - smoothstep(.31, .77, abs(mod(along - across * 1.25, 31.0) - 15.5));
-    vec2 motif = vec2(across - 9.0, mod(along + across * .37, 35.0) - 17.5);
-    float printMark = 1.0 - smoothstep(.4, .9, abs(abs(motif.x) + abs(motif.y) - 2.15));
-    cloth *= 1.0 - vCloth.z * (.073 * printLine + .079 * printMark);
-    cloth *= 0.56 + 0.39 * diffuse + 0.16 * edge;
-    cloth *= 0.97 + 0.024 * weave + 0.027 * ribs;
-    cloth = mix(cloth, cloth * .86, selvage);
-    cloth += stitching * (.023 + ribs * .044);
-    cloth += gloss * vec3(.085, .085, .08) * (0.72 + 0.28 * ribs);
+    cloth *= .54 + .40 * diffuse + .16 * edge;
+    cloth *= .98 + .014 * weave + .019 * ribs;
+    cloth = mix(cloth, cloth * .83, selvage);
+    float thread = .62 + .38 * smoothstep(-.2, .6, cos(along * 2.6));
+    cloth += stitching * .084 * thread;
+    cloth += gloss * vec3(.065, .065, .06) * (.76 + .24 * ribs);
     gl_FragColor = vec4(cloth, 1.0);
   }
 `;
@@ -165,7 +168,7 @@ function panelVertices(rings, vertices) {
   return offset / 9;
 }
 
-export function createLanyardFabric(canvas) {
+export function createLanyardFabric(canvas, onWeaveReady) {
   let gl;
   try {
     gl = canvas.getContext("webgl", { alpha: true, antialias: true });
@@ -206,9 +209,30 @@ export function createLanyardFabric(canvas) {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
 
+  const weave = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, weave);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([248, 247, 244, 255]));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  const artwork = new Image();
+  artwork.onload = () => {
+    if (gl.isContextLost()) return;
+    gl.bindTexture(gl.TEXTURE_2D, weave);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, artwork);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    const anisotropic = gl.getExtension("EXT_texture_filter_anisotropic");
+    if (anisotropic) {
+      const level = Math.min(4, gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT));
+      gl.texParameterf(gl.TEXTURE_2D, anisotropic.TEXTURE_MAX_ANISOTROPY_EXT, level);
+    }
+    onWeaveReady();
+  };
+  artwork.src = "/lanyard-weave.webp";
+
   return {
     resize(width, height) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round((height + topPadding) * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -233,6 +257,8 @@ export function createLanyardFabric(canvas) {
       return true;
     },
     dispose() {
+      artwork.onload = null;
+      gl.deleteTexture(weave);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     },

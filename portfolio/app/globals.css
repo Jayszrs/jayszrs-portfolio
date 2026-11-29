@@ -28,6 +28,8 @@ html {
   scrollbar-gutter: stable;
 }
 
+#beranda[tabindex="-1"]:focus { outline: none; }
+
 body {
   min-height: 100vh;
   isolation: isolate;
