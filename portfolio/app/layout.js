@@ -99,7 +99,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id" data-theme="dark" className={jakarta.variable} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0c0807" />
+        <meta name="theme-color" content="#0a0909" />
       </head>
       <body className="bg-paper text-ink font-body antialiased">
         <div className="site-atmosphere" aria-hidden="true" />

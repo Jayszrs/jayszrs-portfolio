@@ -58,9 +58,9 @@ export default function LanyardCard({ profile }) {
         <defs>
           <pattern id={`${clipId}-weave`} width="32" height="64" patternUnits="userSpaceOnUse">
             <path d="M0 0h32v64H0z" fill="#26160d" />
-            <path d="M0 0v64M4 0v64M8 0v64M12 0v64M16 0v64M20 0v64M24 0v64M28 0v64" stroke="#b96b43" strokeWidth=".35" opacity=".3" />
-            <path d="m-8 12 24 15 24-15v8L16 35-8 20zM-8 36l24 15 24-15v8L16 59-8 44z" fill="#ff894d" />
-            <path d="m12 1 4-4 4 4-4 4zm-8 0 4-4 4 4-4 4zm16 0 4-4 4 4-4 4zm-8 8 4-4 4 4-4 4z" fill="#ff894d" />
+            <path d="M0 0v64M4 0v64M8 0v64M12 0v64M16 0v64M20 0v64M24 0v64M28 0v64" stroke="#a65332" strokeWidth=".35" opacity=".3" />
+            <path d="m-8 12 24 15 24-15v8L16 35-8 20zM-8 36l24 15 24-15v8L16 59-8 44z" fill="#ff642b" />
+            <path d="m12 1 4-4 4 4-4 4zm-8 0 4-4 4 4-4 4zm16 0 4-4 4 4-4 4zm-8 8 4-4 4 4-4 4z" fill="#ff642b" />
             <path d="M0 30h32M0 62h32" stroke="#b9bcc4" strokeWidth=".4" opacity=".45" />
           </pattern>
         </defs>
