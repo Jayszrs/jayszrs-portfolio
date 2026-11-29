@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createLanyardPhysics, ropePath, ribbonPath, fitLanyardView } from "./lanyard-physics.cjs";
+import { createLanyardFabric } from "./lanyard-fabric";
+import { createLanyardPhysics, ropePath, ribbonPoints, fitLanyardView } from "./lanyard-physics.cjs";
 
-export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, enabled, reduced, onDragChange }) {
+export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, fabricCanvas, enabled, reduced, onDragChange }) {
   const controller = useRef(null);
   const mode = useRef({ enabled, reduced });
   const dragCallback = useRef(onDragChange);
@@ -19,6 +20,8 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
     let measuredHeight = 0;
     const root = stage.current;
     const card = badge.current;
+    const canvas = fabricCanvas.current;
+    let fabric;
     const draw = (instant = false) => {
       const pose = simulation.pose();
       const rect = pointer ? root.getBoundingClientRect() : null;
@@ -33,11 +36,16 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       rope.current?.setAttribute("d", d);
       const halfOpening = Math.min(42, measuredWidth * .135);
       const anchor = measuredWidth / 2;
-      leftEdge.current?.setAttribute("d", ribbonPath(ropePoints, 1, view.scale, halfOpening));
-      rightEdge.current?.setAttribute("d", ribbonPath(ropePoints, -1, view.scale, halfOpening));
+      const leftPoints = ribbonPoints(ropePoints, 1, view.scale, halfOpening);
+      const rightPoints = ribbonPoints(ropePoints, -1, view.scale, halfOpening);
+      leftEdge.current?.setAttribute("d", ropePath(leftPoints));
+      rightEdge.current?.setAttribute("d", ropePath(rightPoints));
       const left = anchor - halfOpening;
       const right = anchor + halfOpening;
       loop.current?.setAttribute("d", `M${left} 4 V0 C${left} -${halfOpening * 1.35} ${right} -${halfOpening * 1.22} ${right} 0 V4`);
+      if (fabric?.draw(leftPoints, rightPoints, halfOpening, view, pose.tilt)) {
+        if (root.dataset.fabricRenderer !== "webgl") root.dataset.fabricRenderer = "webgl";
+      }
       card.style.transform = `translate3d(${view.x + pose.hook.x * view.scale - pose.cardWidth / 2}px,${view.y + pose.hook.y * view.scale + pose.attachment}px,0) scale(${view.scale}) rotate(${pose.angle}deg)`;
       const state = pose.dragging ? "dragging" : pose.sleeping ? "resting" : "swinging";
       if (root.dataset.physics !== state) root.dataset.physics = state;
@@ -72,6 +80,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       const cardWidth = Math.max(170, Math.min(270, width * 0.7, width - 80));
       card.style.width = `${cardWidth}px`;
       simulation = createLanyardPhysics({ width, height, cardWidth, cardHeight: cardWidth / 0.7, initialSwing: !mode.current.reduced });
+      fabric?.resize(width, height);
       draw(true); wake();
     };
     const start = (event) => {
@@ -108,6 +117,21 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       if (impulses[event.key]) { event.preventDefault(); kick(...impulses[event.key]); }
       if (event.key === "Home") { event.preventDefault(); reset(); }
     };
+    const initializeFabric = () => {
+      fabric = createLanyardFabric(canvas);
+      if (measuredWidth && measuredHeight && fabric) {
+        fabric.resize(measuredWidth, measuredHeight);
+        draw(true);
+      }
+    };
+    const loseFabric = (event) => {
+      event.preventDefault();
+      fabric = null;
+      delete root.dataset.fabricRenderer;
+    };
+    canvas.addEventListener("webglcontextlost", loseFabric);
+    canvas.addEventListener("webglcontextrestored", initializeFabric);
+    initializeFabric();
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(root);
     card.addEventListener("pointerdown", start);
@@ -121,6 +145,10 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
     resize();
     return () => {
       stop(); resizeObserver.disconnect(); controller.current = null;
+      canvas.removeEventListener("webglcontextlost", loseFabric);
+      canvas.removeEventListener("webglcontextrestored", initializeFabric);
+      fabric?.dispose();
+      delete root.dataset.fabricRenderer;
       card.removeEventListener("pointerdown", start);
       card.removeEventListener("pointermove", move);
       card.removeEventListener("pointerup", release);
@@ -129,7 +157,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       card.removeEventListener("keydown", key);
       window.removeEventListener("blur", release);
     };
-  }, [stage, badge, rigging, rope, leftEdge, rightEdge, loop]);
+  }, [stage, badge, rigging, rope, leftEdge, rightEdge, loop, fabricCanvas]);
 
   useEffect(() => {
     const dragging = controller.current?.isDragging();

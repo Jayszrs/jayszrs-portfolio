@@ -169,14 +169,18 @@ function ropePath(points, offset = 0) {
   return `${result} L${last.x.toFixed(2)},${last.y.toFixed(2)}`;
 }
 
-function ribbonPath(points, side, scale = 1, halfOpening = 18) {
+function ribbonPoints(points, side, scale, halfOpening) {
   const shifted = offsetRopePoints(points, (position) => {
     const taper = 1 - position;
     const curve = taper ** 1.3 + .65 * Math.sin(Math.PI * position) * taper;
     return side * halfOpening * curve;
   });
   shifted[0] = { x: points[0].x - side * halfOpening / scale, y: points[0].y };
-  return ropePath(shifted);
+  return shifted;
+}
+
+function ribbonPath(points, side, scale = 1, halfOpening = 18) {
+  return ropePath(ribbonPoints(points, side, scale, halfOpening));
 }
 
 // Fit the view, never the physical rope: narrow screens must not lock rotation.
@@ -203,4 +207,4 @@ function fitLanyardView(pose, width, height, padding = 12, pointer = null) {
   return { scale, x: clamp(width / 2 * (1 - scale), padding - minX * scale, width - padding - maxX * scale), y: clamp(0, padding - minY * scale, height - padding - maxY * scale) };
 }
 
-module.exports = { createLanyardPhysics, ropePath, ribbonPath, fitLanyardView };
+module.exports = { createLanyardPhysics, ropePath, ribbonPath, ribbonPoints, fitLanyardView };

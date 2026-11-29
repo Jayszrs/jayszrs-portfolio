@@ -20,6 +20,7 @@ export default function LanyardCard({ profile }) {
   const leftEdge = useRef(null);
   const rightEdge = useRef(null);
   const loop = useRef(null);
+  const fabricCanvas = useRef(null);
   const [dragging, setDragging] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -46,7 +47,7 @@ export default function LanyardCard({ profile }) {
     document.addEventListener("portfolio:scrollactivity", syncDialog);
     return () => { observer.disconnect(); media.removeEventListener("change", syncMotion); document.removeEventListener("visibilitychange", syncVisibility); document.removeEventListener("portfolio:dialogchange", syncDialog); document.removeEventListener("portfolio:scrollactivity", syncDialog); };
   }, []);
-  useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, enabled: visible && !hidden && !blocked, reduced, onDragChange: setDragging });
+  useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, fabricCanvas, enabled: visible && !hidden && !blocked, reduced, onDragChange: setDragging });
   const playing = !dragging && !hovered && !focused && !hidden && !blocked && visible && !reduced && available.length > 1;
   useEffect(() => {
     if (!playing) return;
@@ -55,6 +56,7 @@ export default function LanyardCard({ profile }) {
   }, [playing, available.length]);
   return (
     <div ref={stage} className="lanyard-stage" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+      <canvas ref={fabricCanvas} className="lanyard-canvas" aria-hidden="true" />
       <svg className="lanyard-rope" width="100%" height="100%" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id={`${clipId}-rear`} x1="0" y1="0" x2="1" y2="1">
