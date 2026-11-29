@@ -1,7 +1,8 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useState } from "react";
-import { Github, Linkedin, Instagram, ArrowUpRight, Download, Eye, Star, Play } from "lucide-react";
+import { Github, Linkedin, Instagram, ArrowUpRight, Download, Eye, Star, Play, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import LanyardCard from "./LanyardCard";
 import MediaPreview from "./MediaPreview";
@@ -32,14 +33,14 @@ export default function Hero({ profile }) {
             {links.filter(([key]) => socials[key]).map(([key, label, Icon]) => <a key={key} href={externalUrl(socials[key])} target="_blank" rel="noreferrer" aria-label={`Buka ${label}`} className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-muted transition hover:border-emerald/40 hover:text-ink"><Icon size={18} /></a>)}
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/proyek" prefetch={false} className="action-button min-h-12 px-6">Lihat Proyek <ArrowUpRight size={16} /></Link>
-            <Link href="/kontak" prefetch={false} className="glass-pill inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-ink transition hover:border-emerald/40">Kontak Saya</Link>
-            <Link href="/#rating" prefetch={false} onClick={(event) => { event.preventDefault(); window.history.pushState(null, "", "/#rating"); scrollToTarget("rating"); }} className="glass-pill inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink transition hover:border-emerald/40">Rating <Star size={16} /></Link>
+            <Link href="/proyek" prefetch={false} className="action-button min-h-12 px-6"><ActionIcon icon={ArrowUpRight} /> Lihat Proyek</Link>
+            <Link href="/kontak" prefetch={false} className="glass-pill inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-ink transition hover:border-emerald/40"><ActionIcon icon={MessageCircle} /> Kontak Saya</Link>
+            <Link href="/#rating" prefetch={false} onClick={(event) => { event.preventDefault(); window.history.pushState(null, "", "/#rating"); scrollToTarget("rating"); }} className="glass-pill inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink transition hover:border-emerald/40"><ActionIcon icon={Star} /> Rating</Link>
           </div>
-          <button type="button" onClick={() => window.dispatchEvent(new Event("portfolio:play-film"))} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-deep hover:underline"><Play size={15} aria-hidden="true" />Tonton film portofolio</button>
+          <button type="button" onClick={() => window.dispatchEvent(new Event("portfolio:play-film"))} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-deep hover:underline"><ActionIcon icon={Play} small />Tonton film portofolio</button>
           {resumeUrl && <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
-            <button type="button" onClick={() => setResumePreview(true)} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><Eye size={16} />Lihat CV</button>
-            <a href={resumeUrl} download className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><Download size={16} />Unduh CV</a>
+            <button type="button" onClick={() => setResumePreview(true)} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><ActionIcon icon={Eye} small />Lihat CV</button>
+            <a href={resumeUrl} download className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"><ActionIcon icon={Download} small />Unduh CV</a>
           </div>}
         </div>
         <LanyardCard profile={profile} />

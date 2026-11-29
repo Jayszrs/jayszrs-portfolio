@@ -1,5 +1,6 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useMemo, useState } from "react";
 import {
   ArrowUpRight, BriefcaseBusiness, Building2, CalendarDays,
@@ -41,6 +42,9 @@ export default function Experience({ items = [], section = {} }) {
   const [selected, setSelected] = useState(null);
   const [preview, setPreview] = useState(null);
   const displayItems = items.map((item) => withRecoveredDocumentation(item, "experience"));
+  const tools = String(selected?.tools || "").trim();
+  const toolNames = tools.split(/[,;\n]/).map((tool) => tool.trim()).filter(Boolean);
+  const toolsAreProse = toolNames.some((tool) => tool.length > 52 || tool.split(/\s+/).length > 8);
   const filtered = active === "Semua" ? displayItems : displayItems.filter((item) => item.type === active);
 
   return (
@@ -52,13 +56,14 @@ export default function Experience({ items = [], section = {} }) {
             <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">{section.title || "Pengalaman"}</h2>
             <p className="mt-2 text-sm text-muted">{section.description || "Klik pengalaman untuk membuka cerita dan kontribusi lengkap."}</p>
           </div>
-          <div className="flex max-w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex max-w-full flex-wrap gap-2 pb-1 sm:justify-end">
             {available.map((type) => (
               <button
                 key={type}
                 type="button"
                 onClick={() => setActive(type)}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                aria-pressed={active === type}
+                className={`min-h-11 shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
                   active === type ? "bg-ink text-paper" : "border border-line bg-surface/70 text-muted hover:text-ink"
                 }`}
               >
@@ -68,7 +73,7 @@ export default function Experience({ items = [], section = {} }) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:relative sm:mt-10 sm:block sm:space-y-6 sm:border-l sm:border-line sm:pl-9">
+        <div className="mt-8 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:relative sm:mt-10 sm:block sm:space-y-6 sm:border-l sm:border-line sm:pl-9">
           {filtered.map((item) => (
             <button
               key={item.id}
@@ -77,7 +82,7 @@ export default function Experience({ items = [], section = {} }) {
               className="edge-card glass group relative block h-full w-full rounded-2xl text-left hover:-translate-y-0.5 hover:shadow-glass-lg"
             >
               <span className="absolute -left-[2.8rem] top-7 hidden h-3 w-3 rounded-full bg-emerald ring-4 ring-emerald-soft sm:block" />
-              <div className="grid overflow-hidden rounded-2xl sm:grid-cols-[220px_1fr]">
+              <div className="grid overflow-hidden rounded-2xl sm:grid-cols-[minmax(100px,30%)_minmax(0,1fr)]">
                 <OrganizationLogo
                   src={item.image}
                   alt={item.org || item.title}
@@ -115,7 +120,7 @@ export default function Experience({ items = [], section = {} }) {
                     </div>
                   )}
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-ink transition group-hover:text-emerald sm:mt-4 sm:pt-0 sm:text-sm">
-                    Buka detail <ArrowUpRight size={14} />
+                    Buka detail <ActionIcon icon={ArrowUpRight} small />
                   </span>
                 </div>
               </div>
@@ -133,7 +138,7 @@ export default function Experience({ items = [], section = {} }) {
       >
         {selected && (
           <div className="space-y-7">
-            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[88px_1fr] sm:p-6">
+            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[88px_minmax(0,1fr)] sm:p-6">
               <button type="button" onClick={() => setPreview({ src: selected.image, title: `Logo ${selected.org || selected.title}` })} aria-label={`Preview logo ${selected.org || selected.title}`} className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface">
                 <OrganizationLogo
                   src={selected.image}
@@ -196,16 +201,20 @@ export default function Experience({ items = [], section = {} }) {
               )}
             </section>
 
-            {selected.tools && (
+            {tools && (
               <section>
                 <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
                   <Wrench size={18} className="text-emerald" /> Tools & Skills
                 </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {selected.tools.split(",").map((tool) => tool.trim()).filter(Boolean).map((tool) => (
-                    <span key={tool} className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink/75">{tool}</span>
-                  ))}
-                </div>
+                {toolsAreProse ? (
+                  <p className="mt-3 max-w-prose whitespace-pre-line break-words text-sm leading-7 text-muted">{tools}</p>
+                ) : (
+                  <ul className="mt-3 flex list-none flex-wrap gap-2">
+                    {[...new Set(toolNames)].map((tool) => (
+                      <li key={tool} className="max-w-full break-words rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink/75">{tool}</li>
+                    ))}
+                  </ul>
+                )}
               </section>
             )}
 

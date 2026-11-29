@@ -1,5 +1,6 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useState } from "react";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 import DetailModal from "@/frontend/components/DetailModal";
@@ -24,28 +25,29 @@ export default function Education({ items = [], section = {} }) {
   return (
     <section id="pendidikan" className="section-pad scroll-mt-28 py-14 sm:scroll-mt-32 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex min-w-0 items-end justify-between gap-3 sm:gap-6">
           <div>
             <p className="eyebrow">{section.eyebrow || "Academic journey"}</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-5xl">{section.title || "Pendidikan"}</h2>
           </div>
-          <SafeImage src="/illustrations/graduation-cap-3d.webp" alt="" sizes="112px" className="h-20 w-24 shrink-0 sm:h-24 sm:w-28" imgClassName="object-contain" fallback={<GraduationCap size={64} className="text-muted" />} />
+          <SafeImage src="/illustrations/graduation-cap-3d.webp" alt="" sizes="112px" className="h-14 w-16 shrink-0 sm:h-24 sm:w-28" imgClassName="object-contain" fallback={<GraduationCap size={64} className="text-muted" />} />
         </div>
 
-        <div className="mt-8 grid gap-5">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:gap-5">
           {displayItems.map((item) => {
             const logoSrc = educationLogoSource(item);
+            const thumbnails = documentationImages(item).slice(0, 3);
 
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setSelected(item)}
-                className="edge-card glass group grid gap-5 rounded-2xl p-5 text-left hover:-translate-y-0.5 hover:shadow-glass-lg sm:grid-cols-[1fr_auto] sm:p-8"
+                className="edge-card glass group grid w-full min-w-0 grid-cols-1 gap-4 rounded-2xl p-4 text-left hover:-translate-y-0.5 hover:shadow-glass-lg sm:gap-6 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]"
               >
-                <div className="flex items-start gap-4">
+                <div className={`grid min-w-0 gap-x-3 gap-y-3 sm:gap-x-4 ${logoSrc ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-1"}`}>
                   {logoSrc && (
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface p-2 sm:h-16 sm:w-16">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface p-2 sm:h-16 sm:w-16">
                       <OrganizationLogo
                         src={logoSrc}
                         alt={`Logo ${item.institution}`}
@@ -57,38 +59,40 @@ export default function Education({ items = [], section = {} }) {
                       />
                     </span>
                   )}
-                  <div className="min-w-0">
-                    <span className="rounded-full bg-emerald-soft px-3 py-1 font-mono text-xs text-emerald-deep">{item.period}</span>
-                    <h3 className="mt-4 font-display text-xl font-semibold text-ink sm:text-2xl">{item.degree}</h3>
+                  <div className="min-w-0 break-words">
+                    <span className="inline-block rounded-full bg-emerald-soft px-3 py-1 font-mono text-xs text-emerald-deep">{item.period}</span>
+                    <h3 className="mt-2.5 font-display text-xl font-semibold text-ink sm:text-2xl">{item.degree}</h3>
                     <p className="mt-1 text-base font-semibold text-emerald-deep">{item.institution}</p>
-                    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{item.description}</p>
-                    {documentationImages(item).length > 0 && (
-                      <div className="mt-4 flex gap-2">
-                      {documentationImages(item).slice(0, 3).map((src, imageIndex) => (
-                        <span key={`${src}-${imageIndex}`} className="h-14 w-20 overflow-hidden rounded-xl border border-line bg-surface">
-                          <SafeImage
-                            src={src}
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            sizes="80px"
-                            className="h-full w-full"
-                            imgClassName="h-full w-full object-cover"
-                          />
-                        </span>
-                      ))}
+                  </div>
+                  <div className={`col-span-full min-w-0 ${logoSrc ? "sm:col-start-2" : ""}`}>
+                    <p className="max-w-3xl break-words text-sm leading-relaxed text-muted">{item.description}</p>
+                    {thumbnails.length > 0 && (
+                      <div className="mt-4 grid max-w-[17rem] grid-cols-3 gap-2">
+                        {thumbnails.map((src, imageIndex) => (
+                          <span key={`${src}-${imageIndex}`} className="block aspect-[4/3] min-w-0 overflow-hidden rounded-lg border border-line bg-surface">
+                            <SafeImage
+                              src={src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              sizes="80px"
+                              className="h-full w-full"
+                              imgClassName="h-full w-full object-cover"
+                            />
+                          </span>
+                        ))}
                       </div>
                     )}
                   </div>
                 </div>
-                <div className="flex flex-col items-start justify-between gap-4 sm:items-end">
+                <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line/60 pt-3 lg:flex-col lg:items-end lg:border-0 lg:pt-0">
                   {item.location && (
                     <span className="inline-flex items-center gap-1.5 text-sm text-muted">
                       <MapPin size={15} /> {item.location}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition group-hover:text-emerald">
-                    Buka detail <ArrowUpRight size={14} />
+                    Buka detail <ActionIcon icon={ArrowUpRight} small />
                   </span>
                 </div>
               </button>
@@ -100,7 +104,7 @@ export default function Education({ items = [], section = {} }) {
       <DetailModal open={Boolean(selected)} onClose={() => setSelected(null)} eyebrow={section.detailEyebrow || "Riwayat pendidikan"} title={selected?.institution} size="wide">
         {selected && (
           <div className="space-y-7">
-            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[80px_1fr] sm:p-6">
+            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[80px_minmax(0,1fr)] sm:p-6">
               <button type="button" disabled={!educationLogoSource(selected)} onClick={() => setPreview({ src: educationLogoSource(selected), title: `Logo ${selected.institution}` })} aria-label={`Preview logo ${selected.institution}`} className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface">
                 {educationLogoSource(selected) ? (
                   <OrganizationLogo

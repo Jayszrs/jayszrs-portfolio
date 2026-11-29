@@ -1,7 +1,8 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useEffect, useRef, useState } from "react";
-import { Award, CalendarDays, ExternalLink, FileBadge, FileText, Fingerprint, Search } from "lucide-react";
+import { ArrowUpRight, Award, CalendarDays, ExternalLink, FileBadge, FileText, Fingerprint, Search } from "lucide-react";
 import DetailModal from "@/frontend/components/DetailModal";
 import MediaPreview from "@/frontend/components/MediaPreview";
 import SafeImage, { LogoFallback } from "@/frontend/components/SafeImage";
@@ -172,10 +173,10 @@ function RenderedPdfThumbnail({ src = "", title = "Preview PDF" }) {
 function Card({ item, icon: Icon, onClick, onLogoPreview, compact = false }) {
   if (compact) {
     return (
-      <article className="edge-card glass group relative min-h-[13rem] rounded-2xl p-5 text-left transition duration-300 hover:-translate-y-1 hover:shadow-glass-lg">
+      <article className="edge-card glass group relative min-w-0 rounded-2xl p-4 sm:p-5 text-left transition duration-300 hover:-translate-y-1 hover:shadow-glass-lg">
         <div className="flex h-full flex-col">
-          <div className="flex items-start gap-4">
-            <button type="button" onClick={issuerLogo(item) ? () => onLogoPreview(item) : onClick} aria-label={`Preview logo ${item.issuer || item.title}`} className="certificate-logo relative z-[1] flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface p-2">
+          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+            <button type="button" onClick={issuerLogo(item) ? () => onLogoPreview(item) : onClick} aria-label={`Preview logo ${item.issuer || item.title}`} className="certificate-logo relative z-[1] flex h-12 w-12 shrink-0 items-center sm:h-14 sm:w-14 justify-center overflow-hidden rounded-2xl border border-line bg-surface p-2">
               {issuerLogo(item) ? (
                 <OrganizationLogo
                   src={issuerLogo(item)}
@@ -183,7 +184,7 @@ function Card({ item, icon: Icon, onClick, onLogoPreview, compact = false }) {
                   alt={`Logo ${item.issuer || item.title}`}
                   loading="lazy"
                   decoding="async"
-                  sizes="64px"
+                  sizes="56px"
                   className="h-full w-full"
                   imgClassName="h-full w-full object-contain"
                   fallback={<LogoFallback label={item.issuer || item.title} icon={Icon} />}
@@ -193,13 +194,13 @@ function Card({ item, icon: Icon, onClick, onLogoPreview, compact = false }) {
               )}
             </button>
             <div className="min-w-0">
-              <h4 className="font-display text-base font-semibold leading-snug text-ink"><button type="button" onClick={onClick} className="after:absolute after:inset-0 after:rounded-2xl">{item.title}</button></h4>
+              <h4 className="font-display text-base font-semibold leading-snug text-ink"><button type="button" onClick={onClick} className="block text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-2xl">{item.title}</button></h4>
               <p className="mt-1 text-sm text-muted">{item.issuer}</p>
             </div>
           </div>
-          <div className="mt-auto flex items-center justify-between pt-5">
-            <p className="font-mono text-xs text-emerald-deep">{item.issuedAt || item.year}</p>
-            <span className="text-xs font-semibold text-muted transition group-hover:text-emerald-deep">Detail →</span>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3.5 sm:pt-5">
+            <p className="min-w-0 text-xs text-emerald-deep">{item.issuedAt || item.year}</p>
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-muted transition group-hover:text-emerald-deep">Detail <ActionIcon icon={ArrowUpRight} small /></span>
           </div>
         </div>
       </article>
@@ -246,7 +247,7 @@ function Card({ item, icon: Icon, onClick, onLogoPreview, compact = false }) {
         <p className="mt-1 text-sm text-muted">{item.issuer}</p>
         <div className="mt-4 flex items-center justify-between">
           <p className="font-mono text-xs text-emerald-deep">{item.issuedAt || item.year}</p>
-          <span className="text-xs font-semibold text-muted transition group-hover:text-emerald-deep">Detail →</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-muted transition group-hover:text-emerald-deep">Detail <ActionIcon icon={ArrowUpRight} small /></span>
         </div>
       </div>
     </button>
@@ -284,7 +285,7 @@ export default function Achievements({ achievements = [], certificates = [], sec
         {achievements.length > 0 && (
           <div className="mt-10">
             <p className="mb-4 text-sm font-semibold text-ink/70">{section.achievementsLabel || "Pencapaian"}</p>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {achievements.map((item) => (
                 <Card key={item.id} item={item} icon={Award} compact onLogoPreview={openLogoPreview} onClick={() => setSelected({ ...item, kind: "Pencapaian" })} />
               ))}
@@ -295,7 +296,7 @@ export default function Achievements({ achievements = [], certificates = [], sec
         {certificates.length > 0 && (
           <div className="mt-12">
             <p className="mb-4 text-sm font-semibold text-ink/70">{section.certificatesLabel || "Sertifikat"}</p>
-            <div className="glass mb-6 grid gap-3 rounded-2xl p-4 sm:grid-cols-[1fr_260px]">
+            <div className="glass mb-6 grid gap-3 rounded-2xl p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
               <label className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 text-muted">
                 <Search size={17} aria-hidden="true" /><span className="sr-only">Cari sertifikat</span>
                 <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Cari keahlian, sertifikat, atau penerbit…" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ink outline-none placeholder:text-muted" />
@@ -303,7 +304,7 @@ export default function Achievements({ achievements = [], certificates = [], sec
               <label><span className="sr-only">Filter penerbit sertifikat</span><select value={issuer} onChange={(event) => setIssuer(event.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-3 text-sm text-ink"><option value="">Semua penerbit</option>{issuers.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
               <p className="text-xs text-muted sm:col-span-2" role="status">{visibleCertificates.length} dari {certificates.length} sertifikat</p>
             </div>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {visibleCertificates.map((item) => (
                 <Card key={item.id} item={item} icon={FileBadge} compact onLogoPreview={openLogoPreview} onClick={() => setSelected({ ...item, kind: "Sertifikat" })} />
               ))}
@@ -316,7 +317,7 @@ export default function Achievements({ achievements = [], certificates = [], sec
       <DetailModal open={Boolean(selected)} onClose={() => setSelected(null)} eyebrow={selected?.kind} title={selected?.title} size="wide">
         {selected && (
           <>
-            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[88px_1fr] sm:p-6">
+            <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[88px_minmax(0,1fr)] sm:p-6">
               <button
                 type="button"
                 onClick={() => openLogoPreview(selected)}

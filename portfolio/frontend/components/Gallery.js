@@ -1,5 +1,6 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, CalendarDays, Code2, Image as ImageIcon, ListChecks, UserRound, FileText, Download } from "lucide-react";
 import DetailModal from "@/frontend/components/DetailModal";
@@ -39,27 +40,27 @@ export default function Gallery({ items = [], section = {} }) {
   return (
     <section id="proyek" className="section-pad py-14 sm:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="flex items-end justify-between">
+        <div className="flex items-end justify-between gap-3">
           <div>
             <p className="eyebrow">{section.eyebrow || "Portofolio"}</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
               {section.title || "Proyek Terpilih"}
             </h2>
           </div>
-          <div className="hidden gap-2 sm:flex">
+          <div className="flex shrink-0 gap-1.5">
             <button
               onClick={() => scrollByAmount(-1)}
-              className="glass flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:text-emerald"
+              className="glass flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:text-emerald"
               aria-label="Sebelumnya"
             >
-              <ChevronLeft size={18} />
+              <ActionIcon icon={ChevronLeft} />
             </button>
             <button
               onClick={() => scrollByAmount(1)}
-              className="glass flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:text-emerald"
+              className="glass flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:text-emerald"
               aria-label="Selanjutnya"
             >
-              <ChevronRight size={18} />
+              <ActionIcon icon={ChevronRight} />
             </button>
           </div>
         </div>
@@ -90,7 +91,7 @@ export default function Gallery({ items = [], section = {} }) {
                 <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{item.description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-emerald-deep">
-                  Lihat detail <ArrowUpRight size={14} />
+                  Lihat detail <ActionIcon icon={ArrowUpRight} small />
                 </span>
               </div>
             </button>

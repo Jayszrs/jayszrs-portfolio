@@ -1,5 +1,6 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -144,7 +145,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           }}
           className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink transition hover:bg-emerald-soft hover:text-emerald-deep md:h-8 lg:px-3.5"
         >
-          {compact ? "CV" : "Preview"} <Eye size={14} />
+          {compact ? "CV" : "Preview"} <ActionIcon icon={Eye} small />
         </button>
         <a
           href={resumeUrl}
@@ -152,7 +153,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           onClick={() => setOpen(false)}
           className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-ink px-3 text-sm font-semibold text-paper transition hover:bg-emerald hover:text-white md:h-8 lg:px-3.5"
         >
-          {compact ? "Unduh" : "Download"} <Download size={14} />
+          {compact ? "Unduh" : "Download"} <ActionIcon icon={Download} small />
         </a>
       </>
     ) : (
@@ -163,7 +164,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           title="Upload resume dari admin dulu"
           className="inline-flex h-9 cursor-not-allowed items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted opacity-70 md:h-8"
         >
-          {compact ? "CV" : "Preview"} <Eye size={14} />
+          {compact ? "CV" : "Preview"} <ActionIcon icon={Eye} small />
         </button>
         <button
           type="button"
@@ -171,7 +172,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           title="Upload resume dari admin dulu"
           className="inline-flex h-9 cursor-not-allowed items-center justify-center gap-1.5 rounded-full bg-ink/70 px-3 text-sm font-semibold text-paper/80 opacity-70 md:h-8"
         >
-          {compact ? "Unduh" : "Download"} <Download size={14} />
+          {compact ? "Unduh" : "Download"} <ActionIcon icon={Download} small />
         </button>
       </>
     )
@@ -179,9 +180,9 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
 
   return (
     <header ref={header} data-menu-open={open} className="site-header fixed left-0 right-0 top-3 z-50 flex justify-center px-4 sm:top-4 sm:px-4">
-      <nav aria-label="Navigasi utama" className="site-nav glass glass-float flex w-full max-w-7xl items-center justify-between gap-3 rounded-[1.75rem] px-3 py-2.5 lg:rounded-full lg:px-4 lg:py-2 xl:px-5">
-        <Link href="/" prefetch={false} onClick={handleBrandClick} className="flex min-w-0 shrink-0 items-center gap-2.5 lg:min-w-[9.75rem]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-paper sm:h-9 sm:w-9">
+      <nav aria-label="Navigasi utama" className="site-nav glass glass-float flex w-full max-w-7xl items-center justify-between gap-3 rounded-[1.75rem] px-2.5 py-1.5 sm:px-3 sm:py-2.5 lg:rounded-full lg:px-4 lg:py-2 xl:px-5">
+        <Link href="/" prefetch={false} onClick={handleBrandClick} className="flex min-w-0 shrink-0 items-center gap-2.5 lg:min-w-[7rem]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-paper sm:h-9 sm:w-9">
             <img
               src="/icon.svg"
               alt=""
@@ -200,7 +201,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
                 prefetch={false}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 onClick={(event) => handleNavClick(event, link.href)}
-                className={`block rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-3.5 ${
+                className={`block rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-2.5 2xl:px-3.5 ${
                   isActive(link.href)
                     ? "bg-ink text-paper"
                     : "text-muted hover:bg-surface/70 hover:text-ink"
@@ -222,28 +223,31 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
             onClick={(event) => handleNavClick(event, "/#rating")}
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:border-emerald/40 hover:text-emerald-deep xl:px-4"
           >
-            Rating <Star size={14} />
+            Rating <ActionIcon icon={Star} small />
           </Link>
           <Link
             href="/kontak"
             prefetch={false}
             className="action-button min-h-9 px-3 py-2 xl:px-4"
           >
-            Kontak <ArrowUpRight size={14} />
+            Kontak <ActionIcon icon={ArrowUpRight} small />
           </Link>
         </div>
 
-        <button
-          ref={menuButton}
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/70 text-ink xl:hidden"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          <span aria-hidden="true" className="menu-glyph"><span /><span /><span /></span>
-        </button>
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+          <div id="language-control" className="relative" />
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/70 text-ink xl:hidden"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            <span aria-hidden="true" className="menu-glyph"><span /><span /><span /></span>
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -274,7 +278,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
                 onClick={() => setOpen(false)}
                 className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-emerald px-4 py-3.5 text-sm font-semibold text-white"
               >
-                Hubungi saya <ArrowUpRight size={15} />
+                Hubungi saya <ActionIcon icon={ArrowUpRight} small />
               </Link>
               <Link
                 href="/#rating"
@@ -282,7 +286,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
                 onClick={(event) => handleNavClick(event, "/#rating")}
                 className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm font-semibold text-ink"
               >
-                Kasih rating <Star size={15} />
+                Kasih rating <ActionIcon icon={Star} small />
               </Link>
             </li>
           </ul>

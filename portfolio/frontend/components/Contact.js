@@ -1,5 +1,6 @@
 "use client";
 
+import ActionIcon from "@/frontend/components/ActionIcon";
 import { Github, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import TikTokIcon from "@/frontend/components/TikTokIcon";
 import { externalUrl } from "@/frontend/lib/urls";
@@ -26,11 +27,11 @@ export default function Contact({ contact, profile, section = {} }) {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={`mailto:${contact.email}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-deep sm:px-6">
-                <Mail size={16} /> {section.emailButton || "Kirim email"}
+                <ActionIcon icon={Mail} /> {section.emailButton || "Kirim email"}
               </a>
               {whatsappNumber && (
                 <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition hover:bg-emerald hover:text-white sm:px-6">
-                  <MessageCircle size={16} /> {section.whatsappButton || "WhatsApp"}
+                  <ActionIcon icon={MessageCircle} /> {section.whatsappButton || "WhatsApp"}
                 </a>
               )}
             </div>

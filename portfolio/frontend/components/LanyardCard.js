@@ -56,19 +56,25 @@ export default function LanyardCard({ profile }) {
     <div ref={stage} className="lanyard-stage" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
       <svg className="lanyard-rope" width="100%" height="100%" fill="none" aria-hidden="true">
         <defs>
-          <pattern id={`${clipId}-weave`} width="32" height="64" patternUnits="userSpaceOnUse">
-            <path d="M0 0h32v64H0z" fill="#26160d" />
-            <path d="M0 0v64M4 0v64M8 0v64M12 0v64M16 0v64M20 0v64M24 0v64M28 0v64" stroke="#a65332" strokeWidth=".35" opacity=".3" />
-            <path d="m-8 12 24 15 24-15v8L16 35-8 20zM-8 36l24 15 24-15v8L16 59-8 44z" fill="#ff642b" />
-            <path d="m12 1 4-4 4 4-4 4zm-8 0 4-4 4 4-4 4zm16 0 4-4 4 4-4 4zm-8 8 4-4 4 4-4 4z" fill="#ff642b" />
-            <path d="M0 30h32M0 62h32" stroke="#b9bcc4" strokeWidth=".4" opacity=".45" />
+          <linearGradient id={`${clipId}-fabric`} x1="0" x2="1">
+            <stop stopColor="#6d210d" />
+            <stop offset=".16" stopColor="#d24b21" />
+            <stop offset=".43" stopColor="#ff7942" />
+            <stop offset=".72" stopColor="#ef5a2b" />
+            <stop offset="1" stopColor="#7a2510" />
+          </linearGradient>
+          <pattern id={`${clipId}-weave`} width="9" height="5" patternUnits="userSpaceOnUse">
+            <path d="M0 0h9v5H0z" fill={`url(#${clipId}-fabric)`} />
+            <path d="M0 1h9M0 3h9" stroke="#ffdbba" strokeWidth=".45" opacity=".33" />
+            <path d="M2 0v5M5 0v5M8 0v5" stroke="#421104" strokeWidth=".24" opacity=".45" />
           </pattern>
         </defs>
         <g ref={rigging}>
-        <path ref={rope} data-rope-centerline d="M250 0L250 180" stroke="none" />
-        <path ref={leftEdge} className="lanyard-fabric" data-lanyard-strand="left" d="M232 0L250 180" stroke={`url(#${clipId}-weave)`} strokeWidth="18" />
-        <path ref={rightEdge} className="lanyard-fabric" data-lanyard-strand="right" d="M268 0L250 180" stroke={`url(#${clipId}-weave)`} strokeWidth="18" />
+          <path ref={rope} data-rope-centerline d="M250 0L250 180" stroke="none" />
+          <path ref={leftEdge} className="lanyard-fabric lanyard-fabric--back" data-lanyard-strand="left" d="M232 0L250 180" stroke={`url(#${clipId}-weave)`} strokeWidth="22" />
+          <path ref={rightEdge} className="lanyard-fabric" data-lanyard-strand="right" d="M268 0L250 180" stroke={`url(#${clipId}-weave)`} strokeWidth="22" />
         </g>
+        <path className="lanyard-loop" d="M-18 0C-18 -26 18 -26 18 0" stroke={`url(#${clipId}-weave)`} strokeWidth="20" />
       </svg>
       <figure
         ref={badge}
@@ -80,16 +86,17 @@ export default function LanyardCard({ profile }) {
       >
         <svg className="lanyard-clasp" viewBox="0 0 64 110" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id={clipId} x1="14" y1="0" x2="53" y2="102" gradientUnits="userSpaceOnUse"><stop stopColor="#767d87" /><stop offset=".28" stopColor="#f8fafc" /><stop offset=".45" stopColor="#9ba1aa" /><stop offset=".67" stopColor="#e1e5ea" /><stop offset="1" stopColor="#616873" /></linearGradient>
-            <linearGradient id={`${clipId}-buckle`} x1="15" y1="0" x2="50" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#e2e4e9" /><stop offset=".4" stopColor="#777c85" /><stop offset="1" stopColor="#282c33" /></linearGradient>
+            <linearGradient id={clipId} x1="14" y1="0" x2="53" y2="102" gradientUnits="userSpaceOnUse"><stop stopColor="#5e5049" /><stop offset=".18" stopColor="#d5c8bd" /><stop offset=".29" stopColor="#fff4e5" /><stop offset=".39" stopColor="#8d7a70" /><stop offset=".59" stopColor="#493e3a" /><stop offset=".69" stopColor="#e0cfc1" /><stop offset=".86" stopColor="#ffeee0" /><stop offset="1" stopColor="#594c47" /></linearGradient>
+            <linearGradient id={`${clipId}-buckle`} x1="15" y1="0" x2="50" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#87634f" /><stop offset=".17" stopColor="#f8ddc9" /><stop offset=".34" stopColor="#a89081" /><stop offset=".66" stopColor="#68504b" /><stop offset="1" stopColor="#241b18" /></linearGradient>
           </defs>
-          <path d="M16 3h32v28c0 7-5 12-12 12h-8c-7 0-12-5-12-12V3Z" fill={`url(#${clipId}-buckle)`} stroke="#bec2cb" strokeWidth="1.1" />
+          <path d="M16 3h32v28c0 7-5 12-12 12h-8c-7 0-12-5-12-12V3Z" fill={`url(#${clipId}-buckle)`} stroke="#d4aea0" strokeWidth="1.1" />
           <path d="M19 7h26M20 10h24" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-          <rect x="25" y="17" width="14" height="15" rx="5" fill="#292d34" stroke="#e0e4ee" strokeWidth="1" />
-          <path d="M27 41h10v16H27z" fill={`url(#${clipId})`} stroke="#777e88" />
-          <path d="M32 51c-11 0-18 8-18 19v15c0 12 8 21 18 21s18-9 18-21V77H40v9c0 6-3 10-8 10s-8-4-8-10V70c0-6 3-9 8-9 3 0 6 2 7 5l9-4c-3-7-8-11-16-11Z" fill={`url(#${clipId})`} stroke="#777e88" strokeWidth="1.2" />
-          <path d="M44 64v21" stroke="#535b65" strokeWidth="4" strokeLinecap="round" /><path d="M42 64v19" stroke="#eef1f5" strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="25" y="17" width="14" height="15" rx="5" fill="#28201f" stroke="#f2d4c2" strokeWidth="1" />
+          <path d="M27 41h10v16H27z" fill={`url(#${clipId})`} stroke="#786761" />
+          <path d="M32 51c-11 0-18 8-18 19v15c0 12 8 21 18 21s18-9 18-21V77H40v9c0 6-3 10-8 10s-8-4-8-10V70c0-6 3-9 8-9 3 0 6 2 7 5l9-4c-3-7-8-11-16-11Z" fill={`url(#${clipId})`} stroke="#786761" strokeWidth="1.2" />
+          <path d="M44 64v21" stroke="#463731" strokeWidth="4" strokeLinecap="round" /><path d="M42 64v19" stroke="#fff3eb" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
+        <div aria-hidden="true" className="badge-insert" />
         <div aria-hidden="true" className="lanyard-slot" />
         <div className="badge-print-header" data-no-translate>
           <img src="/icon.svg" width="24" height="24" alt="" aria-hidden="true" />

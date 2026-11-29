@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronUp, Languages } from "lucide-react";
+import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
+import ActionIcon from "@/frontend/components/ActionIcon";
+import { Check, ChevronDown, Languages } from "lucide-react";
 
 const LANGUAGES = [
   { code: "id", label: "ID", name: "Indonesia" },
@@ -760,6 +763,12 @@ export default function LanguageSwitcher() {
   const translationCache = useRef(new Map());
   const applying = useRef(false);
   const activeRef = useRef("id");
+  const pathname = usePathname();
+  const [host, setHost] = useState(null);
+  useEffect(() => {
+    setHost(document.getElementById("language-control"));
+    setMenuOpen(false);
+  }, [pathname]);
   const switcherRef = useRef(null);
   const idleRef = useRef(null);
   const autoRunRef = useRef(0);
@@ -902,15 +911,16 @@ export default function LanguageSwitcher() {
 
   const activeLanguage = LANGUAGES.find((language) => language.code === active) || LANGUAGES[0];
 
-  return (
+  if (!host) return null;
+  return createPortal(
     <div
       ref={switcherRef}
       data-no-translate
-      className="floating-preference fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[91] sm:right-6"
+      className="site-language relative z-[1]"
     >
       <div className="relative">
         {menuOpen && (
-          <div className="glass-strong glass-float absolute bottom-full right-0 mb-2 w-40 overflow-hidden rounded-2xl p-1.5 sm:w-44">
+          <div className="glass-strong glass-float absolute right-0 top-full mt-2 w-40 overflow-hidden rounded-2xl p-1.5 sm:w-44">
             {LANGUAGES.map((language) => {
               const selected = active === language.code;
               return (
@@ -944,15 +954,14 @@ export default function LanguageSwitcher() {
           onClick={() => setMenuOpen((value) => !value)}
           aria-label="Pilih bahasa"
           aria-expanded={menuOpen}
-          className="glass-strong glass-float flex h-11 items-center gap-1.5 rounded-2xl px-2.5 text-ink transition hover:border-emerald/30 sm:gap-2 sm:px-3"
+          className="glass-pill flex min-h-11 items-center gap-1.5 rounded-full px-2 text-ink transition hover:border-emerald/30"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-paper">
-            <Languages size={15} />
-          </span>
+          <ActionIcon icon={Languages} small />
           <span className="min-w-6 text-xs font-extrabold">{activeLanguage.label}</span>
-          <ChevronUp size={14} className={`hidden text-muted transition sm:block ${menuOpen ? "rotate-180" : ""}`} />
+          <ChevronDown size={13} className={`hidden text-muted transition 2xl:block ${menuOpen ? "rotate-180" : ""}`} />
         </button>
       </div>
-    </div>
+    </div>,
+    host
   );
 }
