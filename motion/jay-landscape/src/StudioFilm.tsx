@@ -26,13 +26,14 @@ function Mark({children}:{children:string}) {
 }
 function Opening() {
   const frame = useCurrentFrame();
-  const settle = ease(frame,0,30);
-  const offset = 1-settle;
+  const settle = ease(frame,0,21);
+  const name = ease(frame,5,21);
   return <AbsoluteFill className="sf-title sf-opening">
-    <h1 style={{scale:.88+.12*settle,opacity:.75+.25*settle}}>
-      <span style={{translate:`${-57*offset}px 0`}}>Portfolio</span>{' '}
-      <span style={{translate:`${57*offset}px 0`}}><Mark>Jay Szrs</Mark></span>
+    <h1 style={{scale:.94+.06*settle}}>
+      <span className="sf-title-window"><span style={{translate:`${-36*(1-settle)}px ${30*(1-settle)}%`}}>Portfolio</span></span>
+      <span className="sf-title-window"><span style={{translate:`${36*(1-name)}px ${75*(1-name)}%`}}><Mark>Jay Szrs</Mark></span></span>
     </h1>
+    <i className="sf-opening-line" style={{translate:`${-180+360*frame/112}px 0`,opacity:Math.sin(Math.PI*frame/112)}}/>
   </AbsoluteFill>;
 }
 
@@ -40,18 +41,23 @@ function Closing() {
   const f=useCurrentFrame();
   const first=ease(f,0,25);
   const second=ease(f,6,27);
-  const detail=ease(f,31,25);
-  const turn=(1-ease(f,36,31))*-25;
+  const detail=ease(f,30,22);
+  const turn=(1-ease(f,35,25))*-25;
   return <AbsoluteFill className="sf-title sf-title-close">
     <p style={{opacity:first,translate:`0 ${(1-first)*24}px`}}>Jaelani Surya Saputra</p>
     <h1><span className="sf-title-window"><span style={{translate:`0 ${(1-first)*105}%`}}>Mari</span></span>{' '}
       <span className="sf-title-window"><span style={{translate:`0 ${(1-second)*108}%`}}><Mark>berkolaborasi.</Mark></span></span></h1>
-    <p className="sf-url" style={{opacity:detail,scale:.88+.12*detail,translate:`0 ${(1-detail)*28}px`}}>
+    <p className="sf-url" style={{opacity:detail,scale:.66+.34*detail,translate:`0 ${(1-detail)*42}px`}}>
       <span>jayszrs.my.id</span>
       <span className="sf-address-arrow" aria-hidden="true" style={{rotate:`${turn}deg`}}>↗</span>
+      <i className="sf-url-shine" style={{left:`${-16+130*ease(f,48,34)}%`}}/>
     </p>
   </AbsoluteFill>;
 }
+function PointerGlyph() {
+  return <svg viewBox="0 0 28 34" width="46" aria-hidden="true"><path d="m2 2 22 16-10 1-4 11Z" fill="#fff9f1" stroke="#241109" strokeWidth="2.1" strokeLinejoin="round"/></svg>;
+}
+
 function DemoCursor({from, target, click}: {from:number[]; target:number[]; click:number}) {
   const frame = useCurrentFrame();
   const travel = ease(frame, click-21, 21);
@@ -60,7 +66,7 @@ function DemoCursor({from, target, click}: {from:number[]; target:number[]; clic
   const press = Math.sin(Math.PI * ease(frame,click-2,8));
   return <div className="sf-pointer" style={{left:(from[0]+(target[0]-from[0])*travel)+'%',top:(from[1]+(target[1]-from[1])*travel)+'%',opacity:ease(frame,click-25,8)*(1-exit),scale:1-.15*press}}>
     {ring>0 && ring<1 && <i style={{transform:`translate(-50%,-50%) scale(${.25+ring*1.25})`, opacity:1-ring}}/>}
-    <svg viewBox="0 0 28 34" width="46" aria-hidden="true"><path d="m2 2 22 16-10 1-4 11Z" fill="#fff9f1" stroke="#241109" strokeWidth="2.1" strokeLinejoin="round"/></svg>
+    <PointerGlyph/>
   </div>;
 }
 
@@ -78,19 +84,22 @@ function Demo({index, title, mark}:{index:number;title:string;mark:string}) {
   const action = isApp ? ['Ketuk tab Route', 'Peta rute terbuka'] : isCashier ? ['Pilih menu', 'Struk transaksi'] : ['Klik Lihat Detail', 'Spesifikasi batu terbuka'];
   const caption = result ? action[1] : isCashier&&frame>=click+8 ? 'Klik Save Order' : action[0];
   const browserScreen = isCashier ? (result?'pos-receipt':'pos-cashier') : (result?'stone':'catalog');
-  const tilt = lead*(9*(1-enter)+1.4*Math.sin(frame/72));
-  const offset = lead*(1-enter)*42;
+  const rack = ease(frame,click-5,18);
+  const tilt = lead*(16*(1-enter)+5-8*rack);
+  const offset = lead*(1-enter)*200;
   return <AbsoluteFill className={`sf-demo${isApp?' sf-app-demo':''}${isCatalog?' sf-catalog-demo':''}`} style={{display:'grid'}}>
-    <div className="sf-demo-caption" style={{translate:`${-lead*(1-enter)*16}px 0`}}>
-      <p>{projects[index].title}</p><h1>{title}<br/><Mark>{mark}</Mark></h1>
+    <div className="sf-demo-caption">
+      <p style={{opacity:enter}}>{projects[index].title}</p>
+      <h1><span className="sf-title-window"><span style={{translate:`0 ${(1-enter)*108}%`}}>{title}</span></span>
+        <span className="sf-title-window"><span style={{translate:`0 ${(1-ease(frame,5,19))*108}%`}}><Mark>{mark}</Mark></span></span></h1>
       <div className="sf-demo-action" style={{opacity:ease(frame,10,13)}}>{caption}</div>
     </div>
-    <div className="sf-demo-media" style={{transform:`perspective(2100px) translate3d(${offset}px,${(1-enter)*14}px,0) rotateY(${tilt}deg) scale(${.9+.1*enter})`}}>
+    <div className="sf-demo-media" style={{transform:`perspective(2100px) translate3d(${offset}px,${(1-enter)*45}px,0) rotateY(${tilt}deg) rotateZ(${lead*(1-enter)*-5}deg) scale(${.87+.13*enter+.035*rack})`}}>
       {isApp ? <div className="sf-handset">
         <Img src={source(result?'app-route':'app-home')} style={{opacity:resultOpacity}}/>
         <DemoCursor from={[61,69]} target={[35,90.5]} click={click}/>
       </div> : <div className="sf-device">
-        <div className="sf-chrome"><i/><i/><i/></div>
+        <div className="sf-chrome"><i/><i/><i/><span>{projects[index].title}</span></div>
         <div className="sf-demo-screen">
           <Img className={isCashier&&result?'sf-receipt':undefined} src={source(browserScreen)} style={{opacity:resultOpacity}}/>
           <DemoCursor from={isCashier?[26,73]:[27,93]} target={isCashier?[5,48]:[12.7,72.8]} click={click}/>
@@ -100,35 +109,36 @@ function Demo({index, title, mark}:{index:number;title:string;mark:string}) {
     </div>
   </AbsoluteFill>;
 }
-function ProjectWall() {
+
+function ProjectScroll() {
   const frame = useCurrentFrame();
-  const {width,height} = useVideoConfig();
+  const {width, height, durationInFrames} = useVideoConfig();
   const portrait = height > width;
-  const columns = portrait ? 3 : 5;
-  const rows = Array.from({length:Math.ceil(projects.length/columns)},(_,row)=>
-    projects.slice(row*columns,(row+1)*columns));
-  const settle = ease(frame,0,36);
-  const turn = ease(frame,64,58)-ease(frame,202,47);
-  const scroll = ease(frame,12,255);
-  const extent = portrait ? .38 : 1;
-  const x = extent*(89*(1-settle)+32-65*scroll-26*turn);
-  const y = 38*(1-settle)+17*scroll-23*turn;
-  const pitch = 10*(1-settle)+16*turn;
-  const yaw = -13*(1-settle)+8*turn-2*scroll;
-  const roll = (portrait ? .53 : 1)*(-4*(1-settle)-9.5*turn);
-  const size = .86+.12*settle-(portrait?.09:.13)*turn;
-  return <AbsoluteFill className="sf-gallery">
-    <h2><Mark>Galeri proyek</Mark></h2>
-    <div className="sf-wall-viewport">
-      <div className="sf-wall" style={{transform:`perspective(2500px) translate3d(${x}px,${y}px,0) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${size})`}}>
-        {rows.map((items,row)=><div key={items[0].image} className="sf-wall-row" style={{translate:`${(row%2===0?1:-1)*(settle+turn)*extent*14}px 0`}}>
-          {items.map(item=><figure className="sf-wall-project" key={item.image}>
-            <Img src={source(item.image)} style={{objectFit:item.contain?'contain':'cover'}}/>
-            <figcaption>{item.title}</figcaption>
+  const columnCount = portrait ? 2 : 3;
+  const cardHeight = portrait ? 430 : 410;
+  const gap = portrait ? 44 : 40;
+  const progress = frame / durationInFrames;
+
+  return <AbsoluteFill className="sf-project-scroll">
+    <div className="sf-project-tracks" style={{gap}}>
+      {Array.from({length: columnCount}, (_, column) => {
+        const items = projects.filter((_, index) => index % columnCount === column);
+        const period = items.length * (cardHeight + gap);
+        const direction = column % 2 ? -1 : 1;
+        const phase = (progress * direction + column * .21 + .08 + 1) % 1;
+
+        // The duplicate cards meet at the same position when a column wraps.
+        return <div key={column} className="sf-project-track" style={{gap, translate: `0 ${-phase * period}px`}}>
+          {[...items, ...items].map((project, index) => <figure className="sf-project-preview" key={index} style={{height: cardHeight}}>
+            <Img src={source(project.image)} alt={project.title} style={{objectFit: project.contain ? 'contain' : 'cover'}}/>
           </figure>)}
-        </div>)}
-      </div>
+        </div>;
+      })}
     </div>
+    <div className="sf-pointer" aria-hidden="true" style={{
+      left: `${76 - 15 * progress}%`, top: `${70 - 15 * progress}%`,
+      opacity: ease(frame, 12, 16) * (1 - ease(frame, durationInFrames - 24, 17)),
+    }}><PointerGlyph/></div>
   </AbsoluteFill>;
 }
 
@@ -147,7 +157,7 @@ function FeaturePills() {
         const enter=ease(frame,7+index*13,23);
         const fromLeft=index%2===0;
         return <div key={label} className="sf-specialty"
-          style={{opacity:enter,scale:.91+.09*enter,translate:`${(fromLeft?-65:65)*(1-enter)}px 0`}}>
+          style={{opacity:enter,scale:.91+.09*enter,translate:`${(fromLeft?-220:220)*(1-enter)}px ${62*(1-enter)}px`}}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
           <span>{label}</span>
         </div>;
@@ -156,24 +166,33 @@ function FeaturePills() {
   </AbsoluteFill>;
 }
 
-function Shot({children, duration, opening, closing, across}: {
-  children: ReactNode; duration: number; opening: boolean; closing: boolean; across: boolean;
-}) {
+function RecordTitle({title, tone}: {title: string; tone: 'ink' | 'orange'}) {
   const frame = useCurrentFrame();
-  const enter = opening ? 1 : ease(frame,0,11);
-  const leave = closing ? 0 : ease(frame,duration-8,7);
-  const offset = (1-enter)*36-leave*15;
-  return <AbsoluteFill style={{opacity:enter*(1-leave),translate:across?`${offset}px 0`:`0 ${offset}px`}}>
-    {children}
+  return <AbsoluteFill className={`sf-record-title sf-record-title-${tone}`}>
+    <div aria-hidden="true" className="sf-record-type">
+      {[0,1,2,3,4].map(row=><div key={row} style={{translate:`${(row%2?1:-1)*(frame*9-100)}px 0`}}>
+        {Array(4).fill(title).join(' · ')}
+      </div>)}
+    </div>
+    <h2 style={{scale:.85+.15*ease(frame,0,12)}}>{title}</h2>
   </AbsoluteFill>;
 }
 
-function Scene({children,name,from=0,duration,closing=false,across=false}: {
-  children: ReactNode; name: string; from?: number; duration: number; closing?: boolean; across?: boolean;
+function RecordChapter({title,rows,compact=false,tone}: {
+  title: string; rows: string[][]; compact?: boolean; tone: 'ink' | 'orange';
+}) {
+  return <>
+    <Sequence durationInFrames={20} name="Judul"><RecordTitle title={title} tone={tone}/></Sequence>
+    <Sequence from={20} trimBefore={8} name="Daftar"><Records title={title} rows={rows} compact={compact} polished/></Sequence>
+  </>;
+}
+
+function Scene({children,name,from=0,duration,closing=false}: {
+  children: ReactNode; name: string; from?: number; duration: number; closing?: boolean;
 }) {
   return <Sequence from={from} durationInFrames={duration} name={name}>
     {closing && <Atmosphere closing/>}
-    <Shot duration={duration} opening={from===0} closing={closing} across={across}>{children}</Shot>
+    {children}
   </Sequence>;
 }
 export function StudioFilm() {
@@ -181,15 +200,15 @@ export function StudioFilm() {
   return <AbsoluteFill className={'film studio-film'+(height>width?' sf-phone edition-phone':'')}>
     <FontReady/><Atmosphere/>
     <Scene duration={113} name="Pembuka"><Opening/></Scene>
-    <Scene from={113} duration={133} name="Katalog Fazma Stone" across><Demo index={0} title="Batu alam," mark="dalam katalog."/></Scene>
-    <Scene from={246} duration={287} name="Galeri semua proyek" across><ProjectWall/></Scene>
+    <Scene from={113} duration={133} name="Katalog Fazma Stone"><Demo index={0} title="Batu alam," mark="dalam katalog."/></Scene>
+    <Scene from={246} duration={287} name="Galeri proyek bergulir"><ProjectScroll/></Scene>
     <Scene from={533} duration={126} name="Keahlian"><FeaturePills/></Scene>
     <Scene from={659} duration={113} name="Aplikasi BisKita"><Demo index={4} title="Rute dan jadwal" mark="di ponsel."/></Scene>
     <Scene from={772} duration={102} name="Sistem kasir"><Demo index={3} title="Dari pesanan" mark="ke transaksi."/></Scene>
-    <Scene from={874} duration={166} name="Pengalaman kerja"><Records title="Pengalaman kerja" polished rows={employment}/></Scene>
-    <Scene from={1040} duration={116} name="Pengalaman magang"><Records title="Pengalaman magang" polished rows={internships}/></Scene>
-    <Scene from={1156} duration={151} name="Pendidikan"><Records title="Pendidikan" polished rows={schools}/></Scene>
-    <Scene from={1307} duration={167} name="Organisasi dan relawan"><Records compact title="Organisasi & kegiatan sukarela" polished rows={activities}/></Scene>
+    <Scene from={874} duration={166} name="Pengalaman kerja"><RecordChapter title="Pengalaman kerja" rows={employment} tone="ink"/></Scene>
+    <Scene from={1040} duration={116} name="Pengalaman magang"><RecordChapter title="Pengalaman magang" rows={internships} tone="orange"/></Scene>
+    <Scene from={1156} duration={151} name="Pendidikan"><RecordChapter title="Pendidikan" rows={schools} tone="ink"/></Scene>
+    <Scene from={1307} duration={167} name="Organisasi dan relawan"><RecordChapter compact title="Organisasi & kegiatan sukarela" rows={activities} tone="orange"/></Scene>
     <Scene from={1474} duration={146} name="Kontak" closing><Closing/></Scene>
     <Audio src={staticFile('projects/ember-studio.m4a')}/>
   </AbsoluteFill>;
