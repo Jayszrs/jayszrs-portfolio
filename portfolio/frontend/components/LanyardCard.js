@@ -94,35 +94,29 @@ export default function LanyardCard({ profile }) {
       >
         <svg className="lanyard-clasp" viewBox="0 0 64 110" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id={clipId} x1="12" x2="52" y1="46" y2="91" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#2c2a28" /><stop offset=".24" stopColor="#f4eee6" /><stop offset=".34" stopColor="#9d9891" />
-              <stop offset=".58" stopColor="#5c5955" /><stop offset=".74" stopColor="#d5d0c5" /><stop offset=".89" stopColor="#514d48" /><stop offset="1" stopColor="#232221" />
-            </linearGradient>
-            <linearGradient id={`${clipId}-buckle`} x2="1" y1="0" y2="1">
-              <stop stopColor="#433c38" /><stop offset=".18" stopColor="#26221f" /><stop offset=".8" stopColor="#141313" /><stop offset="1" stopColor="#2c2420" />
-            </linearGradient>
+            <linearGradient id={clipId} x1="14" y1="0" x2="53" y2="102" gradientUnits="userSpaceOnUse"><stop stopColor="#767d87" /><stop offset=".28" stopColor="#f8fafc" /><stop offset=".45" stopColor="#9ba1aa" /><stop offset=".67" stopColor="#e1e5ea" /><stop offset="1" stopColor="#616873" /></linearGradient>
+            <linearGradient id={`${clipId}-buckle`} x1="15" y1="0" x2="50" y2="38" gradientUnits="userSpaceOnUse"><stop stopColor="#e2e4e9" /><stop offset=".4" stopColor="#777c85" /><stop offset="1" stopColor="#282c33" /></linearGradient>
           </defs>
-          <path d="M19 1h26l-3 31-20 1Z" fill="#a54026" />
-          <path d="M20 3v25m23-25v25M22 14h20m-20 3h20" stroke="#ee8f66" strokeWidth="1" opacity=".75" />
-          <rect x="15" y="22" width="34" height="20" rx="5" fill={`url(#${clipId}-buckle)`} stroke="#56463f" />
-          <path d="M19 26h26M19 38h26" stroke="#a69d92" opacity=".46" strokeWidth="1.2" />
-          <rect x="27" y="42" width="10" height="14" rx="3" fill={`url(#${clipId})`} />
-          <path d="M33 51c11 0 17 10 17 18v25c0 9-8 14-17 14S16 103 16 94V69c0-8 7-18 17-18Zm0 7c-6 0-10 5-10 11v24c0 5 4 8 10 8s10-3 10-8V69c0-6-4-11-10-11Z" fill={`url(#${clipId})`} fillRule="evenodd" stroke="#93857a" strokeWidth=".6" />
-          <path d="M44 70v21l4-7V72Z" fill={`url(#${clipId})`} stroke="#242120" strokeWidth=".8" />
-          <path d="M22 67c1-4 3-8 7-10M28 103h8" stroke="#fff7ec" strokeWidth="1.2" strokeLinecap="round" opacity=".75" />
+          <path d="M16 3h32v28c0 7-5 12-12 12h-8c-7 0-12-5-12-12V3Z" fill={`url(#${clipId}-buckle)`} stroke="#bec2cb" strokeWidth="1.1" />
+          <path d="M19 7h26M20 10h24" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+          <rect x="25" y="17" width="14" height="15" rx="5" fill="#292d34" stroke="#e0e4ee" strokeWidth="1" />
+          <path d="M27 41h10v16H27z" fill={`url(#${clipId})`} stroke="#777e88" />
+          <path d="M32 51c-11 0-18 8-18 19v15c0 12 8 21 18 21s18-9 18-21V77H40v9c0 6-3 10-8 10s-8-4-8-10V70c0-6 3-9 8-9 3 0 6 2 7 5l9-4c-3-7-8-11-16-11Z" fill={`url(#${clipId})`} stroke="#777e88" strokeWidth="1.2" />
+          <path d="M44 64v21" stroke="#535b65" strokeWidth="4" strokeLinecap="round" /><path d="M42 64v19" stroke="#eef1f5" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
-        <div aria-hidden="true" className="badge-insert" />
         <div aria-hidden="true" className="lanyard-slot" />
         <div className="badge-print-header" data-no-translate>
           <img src="/icon.svg" width="24" height="24" alt="" aria-hidden="true" />
           <span>{profile.handle || profile.brandName}</span>
         </div>
+        <svg className="badge-traces" viewBox="0 0 300 430" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth=".8"><path d="M9 103h15l14 14v40M9 126h8l12 12v34M291 92h-13l-18 18v37M291 119h-8l-13 13v32M10 365h18l19-19h24M10 380h27l20-20h19M290 353h-19l-16-16h-27M290 369h-30l-17-17h-22" /><circle cx="38" cy="161" r="3" /><circle cx="29" cy="177" r="2" /><circle cx="260" cy="151" r="3" /><circle cx="270" cy="168" r="2" /><circle cx="75" cy="346" r="3" /><circle cx="225" cy="337" r="3" /></g></svg>
         <div className={`badge-portrait ${portraits[original] && portrait !== original ? "badge-portrait--cutout" : "badge-portrait--original"} ${portrait.endsWith("conference-duo-cutout.png") ? "badge-portrait--duo" : ""}`}>
           {current ? <SafeImage key={portrait} src={portrait} alt={portrait.endsWith("conference-duo-cutout.png") ? `Foto ${profile.fullName} bersama Pak Narendra Wicaksono, keduanya berpose jempol` : `Foto ${profile.fullName}`} draggable={false} priority={index === 0} sizes="(max-width: 640px) 78vw, 320px" className="h-full w-full" imgClassName="lanyard-photo object-contain object-bottom" fallback={<ImageUnavailable />} onError={() => portraits[original] && portrait !== original ? setFailedCutouts((values) => [...values, original]) : setFailed((values) => [...values, current])} /> : <ImageUnavailable />}
         </div>
         <figcaption className="badge-identity">
           <p className="badge-name" data-no-translate>{profile.fullName}</p>
           <p className="badge-role">{profile.roles?.[0] || profile.role}</p>
+          <span className="badge-signature" data-no-translate>{profile.brandName || "jayszrs."}</span>
         </figcaption>
         <div className="badge-print-footer" data-no-translate><span>jayszrs.my.id</span><span>{profile.location?.split(",")[0] || "Indonesia"}</span></div>
       </figure>

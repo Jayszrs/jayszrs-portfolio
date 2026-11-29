@@ -5,7 +5,7 @@ const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 function createLanyardPhysics({ width, height, cardWidth, cardHeight, initialSwing = true }) {
   const anchor = { x: width / 2, y: 0 };
   const attachment = 48;
-  const ropeLength = clamp(height - cardHeight - 90, 143, 252);
+  const ropeLength = clamp(height - cardHeight - 90, 120, 185);
   const badgeLink = cardHeight / 2 + attachment;
   const segmentCount = 10;
   const lengths = Array(segmentCount).fill(ropeLength / segmentCount).concat(badgeLink);

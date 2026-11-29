@@ -69,7 +69,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       stop();
       pointer = null;
       dragCallback.current?.(false);
-      const cardWidth = Math.max(146, Math.min(222, width * .64, width - 66));
+      const cardWidth = Math.max(170, Math.min(270, width * 0.7, width - 80));
       card.style.width = `${cardWidth}px`;
       simulation = createLanyardPhysics({ width, height, cardWidth, cardHeight: cardWidth / 0.7, initialSwing: !mode.current.reduced });
       draw(true); wake();
