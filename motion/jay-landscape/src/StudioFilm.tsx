@@ -24,16 +24,26 @@ function Mark({children}:{children:string}) {
   const f=useCurrentFrame();
   return <span className="sf-mark"><i style={{scale:`${ease(f,10,24)} 1`}}/>{children}</span>;
 }
-function Title({close=false}:{close?:boolean}) {
+function Opening() {
+  const frame = useCurrentFrame();
+  const enter = .78+.22*ease(frame,0,24);
+  return <AbsoluteFill className="sf-title sf-opening">
+    <h1 style={{scale:enter,opacity:.7+.3*ease(frame,0,17)}}>
+      <span>Portfolio</span>{' '}<Mark>Jay Szrs</Mark>
+    </h1>
+  </AbsoluteFill>;
+}
+
+function Closing() {
   const f=useCurrentFrame();
-  const first=close?ease(f,0,25):.88+.12*ease(f,0,18);
-  const second=close?ease(f,6,27):.38+.62*ease(f,0,26);
+  const first=ease(f,0,25);
+  const second=ease(f,6,27);
   const detail=ease(f,19,24);
-  return <AbsoluteFill className={'sf-title'+(close?' sf-title-close':'')}>
-    <p style={{opacity:first,translate:`0 ${(1-first)*24}px`}}>{close?'Jaelani Surya Saputra':'Portofolio Jaelani Surya Saputra'}</p>
-    <h1><span className="sf-title-window"><span style={{translate:`0 ${(1-first)*105}%`}}>{close?'Mari':'Dari ide,'}</span></span>{' '}
-      <span className="sf-title-window"><span style={{translate:`0 ${(1-second)*108}%`}}><Mark>{close?'berkolaborasi.':'menjadi karya.'}</Mark></span></span></h1>
-    {close&&<p className="sf-url" style={{opacity:detail,translate:`0 ${(1-detail)*21}px`}}>jayszrs.my.id <span aria-hidden="true">↗</span></p>}
+  return <AbsoluteFill className="sf-title sf-title-close">
+    <p style={{opacity:first,translate:`0 ${(1-first)*24}px`}}>Jaelani Surya Saputra</p>
+    <h1><span className="sf-title-window"><span style={{translate:`0 ${(1-first)*105}%`}}>Mari</span></span>{' '}
+      <span className="sf-title-window"><span style={{translate:`0 ${(1-second)*108}%`}}><Mark>berkolaborasi.</Mark></span></span></h1>
+    <p className="sf-url" style={{opacity:detail,translate:`0 ${(1-detail)*21}px`}}>jayszrs.my.id <span aria-hidden="true">↗</span></p>
   </AbsoluteFill>;
 }
 function DemoCursor({from, target, click}: {from:number[]; target:number[]; click:number}) {
@@ -80,54 +90,33 @@ function Demo({index, title, mark}:{index:number;title:string;mark:string}) {
     </div>
   </AbsoluteFill>;
 }
-const galleryDuration = 219;
-
-function Ribbons() {
+function ProjectWall() {
   const frame = useCurrentFrame();
   const {width,height} = useVideoConfig();
-  const perPage = height>width ? 2 : 4;
-  const pages = Array.from({length:Math.ceil(projects.length/perPage)}, (_,page) =>
-    projects.slice(page*perPage,page*perPage+perPage));
-  const hold = Math.floor(galleryDuration/pages.length);
-  const page = Math.min(pages.length-1, Math.floor(frame/hold));
-  const current = page === 0 ? 0 : page-1+ease(frame-page*hold,0,10);
-  return <AbsoluteFill className="sf-ribbons">
-    <div className="sf-ribbon-label">Galeri proyek</div>
-    <div className="sf-ribbon-window">
-      {pages.map((items,index)=><div key={items[0].image} className="sf-ribbon-page"
-        style={{translate:`${(index-current)*106}% 0`,visibility:Math.abs(index-current)>.99?'hidden':'visible'}}>
-        {items.map(p=><article key={p.image} className="sf-ribbon">
-          <Img src={source(p.image)} style={{objectFit:p.contain?'contain':'cover'}}/>
-          <div><h2>{p.title}</h2><p>{p.note}</p></div>
-        </article>)}
-      </div>)}
-    </div>
-    <div className="sf-gallery-progress"><i style={{scale:`${(current+1)/pages.length} 1`}}/></div>
-  </AbsoluteFill>;
-}
-const selections = [
-  {heading: 'Website & aplikasi', items: [2, 11, 12]},
-  {heading: 'Desain & teknologi', items: [5, 7, 9]},
-];
-
-function ProjectSelection() {
-  const frame = useCurrentFrame();
-  const change = 97;
-  const second = frame >= change;
-  const {heading,items} = selections[Number(second)];
-  const settle = second ? ease(frame,change,10) : 1;
-  const leave = second ? 0 : ease(frame,change-8,8);
-  return <AbsoluteFill className="sf-selection">
-    <div className="sf-selection-page" style={{opacity:settle*(1-leave),translate:`0 ${(1-settle)*26-leave*14}px`}}>
-      <h2>{heading}</h2>
-      <div className="sf-selection-grid">
-        {items.map((id) => {
-          const item = projects[id];
-          return <article className="sf-selection-card" key={id}>
+  const portrait = height > width;
+  const columns = portrait ? 3 : 5;
+  const rows = Array.from({length:Math.ceil(projects.length/columns)},(_,row)=>
+    projects.slice(row*columns,(row+1)*columns));
+  const settle = ease(frame,0,42);
+  const turn = ease(frame,111,86)-ease(frame,279,76);
+  const glide = Math.sin((frame-34)/53)*settle;
+  const extent = portrait ? .32 : 1;
+  const x = extent*(94*(1-settle)+35*glide-31*turn);
+  const y = 33*(1-settle)+9*glide;
+  const pitch = 9*(1-settle)+10*turn;
+  const yaw = -10*(1-settle)+5*glide+4*turn;
+  const roll = (portrait ? .48 : 1)*(-4*(1-settle)-5*turn);
+  const size = .88+.1*settle-.077*turn;
+  return <AbsoluteFill className="sf-gallery">
+    <h2><Mark>Galeri proyek</Mark></h2>
+    <div className="sf-wall-viewport">
+      <div className="sf-wall" style={{transform:`perspective(2500px) translate3d(${x}px,${y}px,0) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${size})`}}>
+        {rows.map((items,row)=><div key={items[0].image} className="sf-wall-row" style={{translate:`${(row%2===0?1:-1)*glide*extent*18}px 0`}}>
+          {items.map(item=><figure className="sf-wall-project" key={item.image}>
             <Img src={source(item.image)} style={{objectFit:item.contain?'contain':'cover'}}/>
-            <h3>{item.title}</h3>
-          </article>;
-        })}
+            <figcaption>{item.title}</figcaption>
+          </figure>)}
+        </div>)}
       </div>
     </div>
   </AbsoluteFill>;
@@ -157,17 +146,16 @@ export function StudioFilm() {
   const {width,height}=useVideoConfig();
   return <AbsoluteFill className={'film studio-film'+(height>width?' sf-phone edition-phone':'')}>
     <FontReady/><Atmosphere/>
-    <Scene duration={113} name="Pembuka"><Title/></Scene>
+    <Scene duration={113} name="Pembuka"><Opening/></Scene>
     <Scene from={113} duration={133} name="Katalog Fazma Stone" across><Demo index={0} title="Batu alam," mark="dalam katalog."/></Scene>
-    <Scene from={246} duration={galleryDuration} name="Deretan 14 proyek" across><Ribbons/></Scene>
-    <Scene from={465} duration={194} name="Pilihan proyek"><ProjectSelection/></Scene>
+    <Scene from={246} duration={413} name="Galeri semua proyek" across><ProjectWall/></Scene>
     <Scene from={659} duration={113} name="Aplikasi BisKita"><Demo index={4} title="Rute dan jadwal" mark="di ponsel."/></Scene>
     <Scene from={772} duration={102} name="Sistem kasir"><Demo index={3} title="Dari pesanan" mark="ke transaksi."/></Scene>
     <Scene from={874} duration={166} name="Pengalaman kerja"><Records title="Pengalaman kerja" polished rows={employment}/></Scene>
     <Scene from={1040} duration={116} name="Pengalaman magang"><Records title="Pengalaman magang" polished rows={internships}/></Scene>
     <Scene from={1156} duration={151} name="Pendidikan"><Records title="Pendidikan" polished rows={schools}/></Scene>
     <Scene from={1307} duration={167} name="Organisasi dan relawan"><Records compact title="Organisasi & kegiatan sukarela" polished rows={activities}/></Scene>
-    <Scene from={1474} duration={146} name="Kontak" closing><Title close/></Scene>
+    <Scene from={1474} duration={146} name="Kontak" closing><Closing/></Scene>
     <Audio src={staticFile('projects/ember-studio.m4a')}/>
   </AbsoluteFill>;
 }
