@@ -1,0 +1,32 @@
+.reference-world,.reference-neutral,.neutral-cursor{filter:grayscale(1)}
+.reference-showcase{width:1100px;padding:25px 27px 29px;border-radius:34px;overflow:hidden}
+.reference-caption{display:flex;align-items:center;justify-content:space-between;padding:0 17px;height:49px}
+.reference-screen{position:relative;height:610px;margin-top:17px;border-radius:20px;background:linear-gradient(133deg,#222b5059,#2223496b);border:1px solid #bbdcff9c;overflow:hidden;box-shadow:inset 0 0 25px #20366044}
+.reference-footer{display:flex;flex-direction:column;gap:9px;padding:22px 18px 0}
+.reference-footer b{font-size:44px;font-weight:740;letter-spacing:-.047em;line-height:1.2}
+.reference-footer>span{font-size:26px;line-height:1.3;letter-spacing:-.015em;color:#e2faff}
+.ref-sites{height:100%;position:relative}.ref-address{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);border:1px solid #999;border-radius:30px;background:#111d;color:white;padding:8px 24px;font-size:25px}
+.ref-phones{height:100%;display:flex;justify-content:center;align-items:center;gap:58px;perspective:1400px}
+.ref-phones>div:not(.neutral-cursor){height:527px;width:263px;border:2px solid #d0e4f3;background:#111;padding:7px;border-radius:29px;box-shadow:0 14px 22px #0007;overflow:hidden}.ref-phones img{border-radius:20px}
+.ref-journey{height:100%;position:relative;background:linear-gradient(135deg,#c8f1ff7a,#3563c240)}.ref-journey-copy{position:absolute;top:112px;left:407px;right:40px;display:flex;flex-direction:column;gap:20px}.ref-journey-copy small{font-size:22px;letter-spacing:.14em;font-weight:700}.ref-journey-copy b{font-size:52px;line-height:1.15;letter-spacing:-.045em}.ref-journey-copy>span{font-size:30px;line-height:1.4}
+.ref-certificate{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px}.ref-certificate img{max-height:465px;box-shadow:0 14px 30px #0004}.ref-certificate>div{font-size:25px}
+.ref-visual{height:100%;display:flex;justify-content:center;align-items:center;position:relative}.ref-edit{position:absolute;inset:0;display:flex;align-items:center;background:#0e1225}
+.ref-services{height:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:50px}.ref-services .skill-row{font-size:48px}
+
+
+.ref54 .reference-showcase{background:linear-gradient(139deg,#eeeeee55,#95959545 31%,#b0b0b036 66%,#eeeeee55);border-color:#e0e0e08c;box-shadow:inset 0 2px 2px #f4f4f49c,inset 0 -3px 9px #b4b4b4a8,0 25px 78px #0005,0 0 47px #fff2}
+.ref54 .reference-screen{background:linear-gradient(133deg,#2229,#4447);border-color:#ddd9;box-shadow:inset 0 0 25px #1114}
+.ref54 .eyebrow i{background:#eee;box-shadow:0 0 15px #fff}.ref54 .reference-footer>span,.ref54 .counter{color:#f0f0f0}
+.project-swap{position:absolute;inset:0;overflow:hidden;background:#fafafa}
+.project-swap>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.project-sheen{position:absolute;top:0;bottom:0;width:65px;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-11deg)}
+.project-bottom-glint{position:absolute;left:0;bottom:0;width:120px;height:2px;background:#fffc;box-shadow:0 0 9px white;pointer-events:none}
+.project-poster{position:absolute;inset:12px 30px 20px;display:flex;align-items:center;justify-content:center}.project-poster img{filter:drop-shadow(0 14px 15px #0007)}
+.project-award{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#151515de;border:1px solid #ddd8;border-radius:30px;padding:10px 25px;font-size:24px;white-space:nowrap}
+.project-click-ring{position:absolute;width:76px;height:76px;border:2px solid #ddd;border-radius:50%;pointer-events:none}
+.project-links{position:absolute;bottom:30px;left:35px;right:35px;display:flex;justify-content:center;gap:18px}
+.project-links>span{display:block;border-radius:28px;border:1px solid #aaa;background:#111e;color:white;padding:13px 24px;font-size:28px;box-shadow:0 5px 15px #0004}
+.ref54 .ref-phones>div:not(.neutral-cursor){border-color:#c8c8c8}
+.ref54 .ref-edit{background:#060606}
+
+.neutral-cursor{position:absolute;inset:0;pointer-events:none}

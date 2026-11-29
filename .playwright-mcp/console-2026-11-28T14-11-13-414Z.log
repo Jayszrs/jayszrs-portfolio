@@ -1,0 +1,76 @@
+[    3174ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3137/bundle.js:37518
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/classic/errors.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/classic/parse.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/classic/schemas.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/core/json-schema-processors.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/core/memoizer.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/core/to-json-schema.js -> ./node_modules/zod/v4/core/index.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78482ms] [WARNING] Ignored an update to unaccepted module ./node_modules/zod/v4/locales/en.js -> ./node_modules/zod/v4/locales/index.js -> ./node_modules/zod/v4/classic/external.js -> ./node_modules/zod/index.js -> ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs -> ./node_modules/@remotion/studio/dist/esm/previewEntry.mjs @ http://localhost:3137/bundle.js:73245
+[   78485ms] [ERROR] Error: Cannot find module './look.css'
+    at __rspack_missing_module (http://localhost:3137/main.2cddf89b727171c7.hot-update.js:14:53)
+    at ./src/Composition.tsx (http://localhost:3137/main.2cddf89b727171c7.hot-update.js:14:138)
+    at __webpack_require__ (http://localhost:3137/bundle.js:294464:29)
+    at Object._requireSelf [as require] (http://localhost:3137/bundle.js:294697:4)
+    at Object.apply (http://localhost:3137/bundle.js:295527:11)
+    at http://localhost:3137/bundle.js:294920:25
+    at Array.forEach (<anonymous>)
+    at internalApply (http://localhost:3137/bundle.js:294918:10)
+    at Object.hotApply [as apply] (http://localhost:3137/bundle.js:294882:9)
+    at check (http://localhost:3137/bundle.js:73284:61) @ http://localhost:3137/bundle.js:79457
+[   78488ms] [WARNING] [Fast refresh] The following modules couldn't be hot updated: (Full reload needed)
+This is usually because the modules which have changed (and their parents) do not know how to hot reload themselves. See https://webpack.js.org/concepts/hot-module-replacement/ for more details. @ http://localhost:3137/bundle.js:73328
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/@remotion/studio/dist/esm/index-x2testkb.mjs @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/classic/errors.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/classic/parse.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/classic/schemas.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/core/json-schema-processors.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/core/memoizer.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/core/to-json-schema.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh]  - ./node_modules/zod/v4/locales/en.js @ http://localhost:3137/bundle.js:73331
+[   78488ms] [WARNING] [Fast refresh] Reloading page @ http://localhost:3137/bundle.js:73364
+[   79497ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3137/bundle.js:37518
+[   79517ms] Error: Cannot find module './look.css'
+    at __rspack_missing_module (http://localhost:3137/bundle.js:40980:53)
+    at ./src/Composition.tsx (http://localhost:3137/bundle.js:40980:138)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299336:29)
+    at fn (http://localhost:3137/bundle.js:299528:10)
+    at ./src/Root.tsx (http://localhost:3137/bundle.js:42025:50)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299336:29)
+    at fn (http://localhost:3137/bundle.js:299528:10)
+    at ./src/index.ts (http://localhost:3137/bundle.js:42056:43)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299336:29)
+    at http://localhost:3137/bundle.js:300548:1
+    at http://localhost:3137/bundle.js:300551:3
+[  119919ms] [WARNING] Ignored an update to unaccepted module ./src/Root.tsx -> ./src/index.ts @ http://localhost:3137/bundle.js:74250
+[  119921ms] [WARNING] [Fast refresh] The following modules couldn't be hot updated: (Full reload needed)
+This is usually because the modules which have changed (and their parents) do not know how to hot reload themselves. See https://webpack.js.org/concepts/hot-module-replacement/ for more details. @ http://localhost:3137/bundle.js:74333
+[  119921ms] [WARNING] [Fast refresh]  - ./src/Root.tsx @ http://localhost:3137/bundle.js:74336
+[  119921ms] [WARNING] [Fast refresh] Reloading page @ http://localhost:3137/bundle.js:74369
+[  120966ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3137/bundle.js:37731
+[  120988ms] Error: Cannot find module '/jakarta.woff2'
+    at __rspack_missing_module (http://localhost:3137/bundle.js:6387:135)
+    at ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/look.css (http://localhost:3137/bundle.js:6387:224)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299892:29)
+    at fn (http://localhost:3137/bundle.js:300084:10)
+    at ./src/look.css (http://localhost:3137/bundle.js:41199:107)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299892:29)
+    at fn (http://localhost:3137/bundle.js:300084:10)
+    at ./src/Composition.tsx (http://localhost:3137/bundle.js:41530:47)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299892:29)
+    at fn (http://localhost:3137/bundle.js:300084:10)
+    at ./src/Root.tsx (http://localhost:3137/bundle.js:42576:50)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299892:29)
+    at fn (http://localhost:3137/bundle.js:300084:10)
+    at ./src/index.ts (http://localhost:3137/bundle.js:42612:43)
+    at __webpack_require__ (http://localhost:3137/bundle.js:299892:29)
+    at http://localhost:3137/bundle.js:301108:1
+    at http://localhost:3137/bundle.js:301111:3
+[  121051ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3137/api/file-source?f=.%2Fnode_modules%2Fcss-loader%2Fdist%2Fcjs.js%3F%3FruleSet%5B1%5D.rules%5B1%5D.use%5B1%5D!.%2Fsrc%2Flook.css:0
+[  159481ms] [WARNING] Ignored an update to unaccepted module ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/look.css -> ./src/look.css -> ./src/Composition.tsx -> ./src/Root.tsx -> ./src/index.ts @ http://localhost:3137/bundle.js:74806
+[  159482ms] [WARNING] [Fast refresh] The following modules couldn't be hot updated: (Full reload needed)
+This is usually because the modules which have changed (and their parents) do not know how to hot reload themselves. See https://webpack.js.org/concepts/hot-module-replacement/ for more details. @ http://localhost:3137/bundle.js:74889
+[  159483ms] [WARNING] [Fast refresh]  - ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/look.css @ http://localhost:3137/bundle.js:74892
+[  159483ms] [WARNING] [Fast refresh] Reloading page @ http://localhost:3137/bundle.js:74925
+[  160643ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3137/bundle.js:37731
+[  164108ms] [LOG] [Fast refresh] Nothing hot updated. @ http://localhost:3137/bundle.js:74925

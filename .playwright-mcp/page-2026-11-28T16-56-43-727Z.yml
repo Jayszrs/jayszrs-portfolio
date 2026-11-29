@@ -1,0 +1,335 @@
+- generic [ref=e2]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - button "Collapse left sidebar" [expanded] [ref=e9]
+      - generic [ref=e13]:
+        - button "Remotion" [ref=e14]
+        - button "File" [ref=e18]
+        - button "View" [ref=e19]
+        - button "Composition" [ref=e20]
+        - button "Tools" [ref=e21]
+        - button "Help" [ref=e22]
+    - group "C:\\Users\\jaela\\Downloads\\Project2 Web\\jayszrs-portfolio\\motion\\jay-landscape" [ref=e23]:
+      - text: jay-landscape
+      - generic [ref=e26]:
+        - button "Open in default editor" [disabled] [ref=e28]
+        - button "Open in..." [ref=e32]
+    - generic [ref=e35]:
+      - button "Settings" [ref=e37]
+      - button "Collapse right sidebar" [expanded] [ref=e42]
+  - generic [ref=e47]:
+    - generic [ref=e49]:
+      - generic [ref=e51]:
+        - generic [ref=e53]:
+          - generic [ref=e55]:
+            - button "Compositions" [ref=e56]
+            - button "Assets" [ref=e57]
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - button [ref=e60]:
+                - text: Search...
+                - img "Ctrl+K" [ref=e61]
+              - button "More composition actions" [ref=e64]
+            - generic [ref=e67]:
+              - generic [ref=e71]:
+                - generic "JayLandscape" [ref=e72]
+                - button "More actions" [ref=e79]
+                - button "Render" [ref=e83]
+              - generic [ref=e89]:
+                - generic "PortfolioTour" [ref=e90]
+                - button "More actions" [ref=e97]
+                - button "Render" [ref=e101]
+              - generic [ref=e107]:
+                - generic "Reference54" [ref=e108]
+                - button "More actions" [ref=e115]
+                - button "Render" [ref=e119]
+              - generic [ref=e125]:
+                - generic "OrangeGallery" [ref=e126]
+                - button "More actions" [ref=e133]
+                - button "Render" [ref=e137]
+        - separator "Left sidebar width" [ref=e140]
+        - generic [ref=e142]:
+          - generic [ref=e144]:
+            - generic [ref=e148]:
+              - button "OrangeGallery" [ref=e149]
+              - button "Close OrangeGallery tab" [ref=e152]
+            - generic [ref=e171]:
+              - generic [ref=e172]: Galeri
+              - generic [ref=e173]: karya
+              - generic [ref=e174]: pilihan.
+          - separator "Preview area width" [ref=e175]
+          - generic [ref=e177]:
+            - generic [ref=e179]:
+              - button "Composition" [ref=e180]
+              - button "Jobs" [ref=e182]
+            - generic [ref=e185]:
+              - generic [ref=e186]:
+                - group "Inspector source location" [ref=e190]:
+                  - group "OrangeGallery" [ref=e192]
+                  - generic [ref=e195]:
+                    - button "Composition" [ref=e200]
+                    - button "Component" [ref=e208]
+                    - button "Copy context for agents" [ref=e212]
+                - button "Collapse Config" [expanded] [ref=e218]:
+                  - generic [ref=e219]: Config
+                - generic [ref=e224]:
+                  - generic [ref=e225]:
+                    - button "Choose width preset" [ref=e229]:
+                      - generic [ref=e230]: Width
+                    - button "Width" [ref=e233]:
+                      - generic [ref=e234]: 1920px
+                  - generic [ref=e235]:
+                    - button "Choose height preset" [ref=e239]:
+                      - generic [ref=e240]: Height
+                    - button "Height" [ref=e243]:
+                      - generic [ref=e244]: 1080px
+                  - generic [ref=e245]:
+                    - button "Choose duration preset" [ref=e249]:
+                      - generic [ref=e250]: Duration
+                    - button "Duration" [ref=e254]:
+                      - generic [ref=e255]: 00:54.00
+                  - generic [ref=e256]:
+                    - button "Choose frame rate preset" [ref=e260]:
+                      - generic [ref=e261]: Frame Rate
+                    - button "Frame Rate" [ref=e264]:
+                      - generic [ref=e265]: 30fps
+              - button "Collapse Actions" [expanded] [ref=e268]:
+                - generic [ref=e269]: Actions
+              - generic [ref=e274]:
+                - button "Add Solid" [ref=e275]
+                - button "Add text" [ref=e280]
+                - button "Add asset..." [ref=e285]
+                - button "Add composition..." [ref=e292]
+                - button "Generate with agent..." [ref=e298]
+                - button "Browse Elements" [ref=e303]
+      - generic [ref=e308]:
+        - generic [ref=e311]:
+          - button "Zoom" [ref=e315]:
+            - group [ref=e318]: Fit
+          - button "Playback rate" [ref=e324]:
+            - group [ref=e327]: 1x
+        - button "Loop" [pressed] [ref=e332]
+        - button "Mute video" [ref=e337]
+        - generic [ref=e340]:
+          - generic [ref=e341]:
+            - button "In point" [disabled]
+          - button "Out point" [ref=e343]
+        - generic [ref=e346]:
+          - button "Go to beginning" [ref=e348]
+          - button "Go back 1 frame" [ref=e352]
+          - button "Play" [ref=e356]
+          - button "Go forward 1 frame" [ref=e360]
+        - button "Show transparency as checkerboard" [pressed] [ref=e365]
+        - button "Disable snapping" [pressed] [ref=e370]
+        - button "View options" [ref=e376]
+        - button "Enter fullscreen preview" [ref=e381]
+        - generic [ref=e386]:
+          - button "Export the current composition (R)" [ref=e387]:
+            - generic [ref=e388]: Render
+          - button "Select render type" [ref=e392]
+    - separator "Preview height" [ref=e395]
+    - region "Timeline" [ref=e398]:
+      - generic [ref=e401]:
+        - generic [ref=e403]:
+          - generic [ref=e409]:
+            - generic [ref=e411]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=e412]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=e413]
+            - generic [ref=e417]: <AbsoluteFill>
+          - generic [ref=e428]:
+            - generic [ref=e430]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=e431]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=e432]
+            - generic [ref=e436]: <AbsoluteFill>
+          - generic [ref=e447]:
+            - button "Show <Img>" [pressed] [ref=e450]
+            - generic [ref=e452]:
+              - generic [ref=e453]: <Img>
+              - group "pearl-asterisk.png" [ref=e460]
+          - generic [ref=e466]:
+            - button "Show <Img>" [pressed] [ref=e469]
+            - generic [ref=e471]:
+              - generic [ref=e472]: <Img>
+              - group "pearl-asterisk.png" [ref=e479]
+          - generic [ref=e485]:
+            - generic [ref=e487]:
+              - button "Show Pembuka" [pressed] [ref=e488]
+              - button "Collapse children of Pembuka" [expanded] [ref=e489]
+            - generic [ref=e493]: Pembuka
+          - generic [ref=e504]:
+            - generic [ref=e506]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=e507]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=e508]
+            - generic [ref=e512]: <AbsoluteFill>
+          - generic [ref=e523]:
+            - button "Show <Img>" [pressed] [ref=e526]
+            - generic [ref=e528]:
+              - generic [ref=e529]:
+                - group "<Img>" [ref=e531]
+                - group "1 other programmatically duplicated instance is hidden" [ref=e532]: "+1"
+              - group "cyan-asterisk.png" [ref=e536]
+          - generic [ref=e542]:
+            - generic [ref=e544]:
+              - button "Show Galeri 14 proyek" [pressed] [ref=e545]
+              - button "Collapse children of Galeri 14 proyek" [expanded] [ref=e546]
+            - generic [ref=e550]: Galeri 14 proyek
+          - generic [ref=e561]:
+            - generic [ref=e563]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=e564]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=e565]
+            - generic [ref=e569]: <AbsoluteFill>
+          - generic [ref=e580]:
+            - button "Show <Img>" [pressed] [ref=e583]
+            - generic [ref=e585]:
+              - generic [ref=e586]:
+                - group "<Img>" [ref=e588]
+                - group "13 other programmatically duplicated instances are hidden" [ref=e589]: "+13"
+              - group "projects/catalog.webp" [ref=e593]: catalog.webp
+          - generic [ref=e599]:
+            - generic [ref=e601]:
+              - button "Show Pengalaman kerja" [pressed] [ref=e602]
+              - button "Collapse children of Pengalaman kerja" [expanded] [ref=e603]
+            - generic [ref=e607]: Pengalaman kerja
+          - generic [ref=e618]:
+            - button "Show <Img>" [pressed] [ref=e621]
+            - generic [ref=e623]:
+              - generic [ref=e624]:
+                - group "<Img>" [ref=e626]
+                - group "12 other programmatically duplicated instances are hidden" [ref=e627]: "+12"
+              - group "projects/logos/fazmastone.png" [ref=e631]: fazmastone.png
+          - generic [ref=e637]:
+            - button "Show Pengalaman magang" [pressed] [ref=e640]
+            - generic [ref=e642]: Pengalaman magang
+          - generic [ref=e653]:
+            - button "Show Pendidikan" [pressed] [ref=e656]
+            - generic [ref=e658]: Pendidikan
+          - generic [ref=e669]:
+            - button "Show Organisasi & kegiatan sukarela" [pressed] [ref=e672]
+            - generic [ref=e674]: Organisasi & kegiatan sukarela
+          - generic [ref=e685]:
+            - generic [ref=e687]:
+              - button "Show Kontak" [pressed] [ref=e688]
+              - button "Collapse children of Kontak" [expanded] [ref=e689]
+            - generic [ref=e693]: Kontak
+          - generic [ref=e704]:
+            - button "Show <AbsoluteFill>" [pressed] [ref=e707]
+            - generic [ref=e709]: <AbsoluteFill>
+          - generic [ref=e725]:
+            - group "orange-gallery.m4a" [ref=e728]
+            - group "projects/orange-gallery.m4a" [ref=e731]: orange-gallery.m4a
+        - generic [ref=e733]:
+          - generic [ref=e734]:
+            - button "0" [ref=e736]:
+              - generic [ref=e737]: 00:00.00
+            - button "Show timeline ticks as frames" [ref=e739]: "0"
+          - generic [ref=e740]:
+            - button "Zoom out timeline" [ref=e742]
+            - slider "Timeline zoom (0.61px/frame)" [ref=e745]: "0"
+            - button "Zoom in timeline" [ref=e747]
+        - separator "Timeline labels width" [ref=e750]
+        - generic [ref=e755]:
+          - generic [ref=e758]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e761]
+                  - separator "Drag to change duration" [ref=e762]
+          - generic [ref=e765]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e768]
+                  - separator "Drag to change duration" [ref=e769]
+          - generic [ref=e772]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e777]
+                  - separator "Drag to change duration" [ref=e778]
+          - generic [ref=e781]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e786]
+                  - separator "Drag to change duration" [ref=e787]
+          - generic [ref=e790]:
+            - generic:
+              - group "Pembuka":
+                - generic:
+                  - separator "Drag to trim start" [ref=e793]
+                  - separator "Drag to change duration" [ref=e794]
+          - generic [ref=e797]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e800]
+                  - separator "Drag to change duration" [ref=e801]
+          - generic [ref=e804]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e809]
+                  - separator "Drag to change duration" [ref=e810]
+          - generic [ref=e813]:
+            - generic:
+              - group "Galeri 14 proyek":
+                - generic:
+                  - separator "Drag to trim start" [ref=e816]
+                  - separator "Drag to change duration" [ref=e817]
+          - generic [ref=e820]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e823]
+                  - separator "Drag to change duration" [ref=e824]
+          - generic [ref=e827]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e832]
+                  - separator "Drag to change duration" [ref=e833]
+          - generic [ref=e836]:
+            - generic:
+              - group "Pengalaman kerja":
+                - generic:
+                  - separator "Drag to trim start" [ref=e839]
+                  - separator "Drag to change duration" [ref=e840]
+          - generic [ref=e843]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e848]
+                  - separator "Drag to change duration" [ref=e849]
+          - generic [ref=e852]:
+            - generic:
+              - group "Pengalaman magang":
+                - generic:
+                  - separator "Drag to trim start" [ref=e855]
+                  - separator "Drag to change duration" [ref=e856]
+          - generic [ref=e859]:
+            - generic:
+              - group "Pendidikan":
+                - generic:
+                  - separator "Drag to trim start" [ref=e862]
+                  - separator "Drag to change duration" [ref=e863]
+          - generic [ref=e866]:
+            - generic:
+              - group "Organisasi & kegiatan sukarela":
+                - generic:
+                  - separator "Drag to trim start" [ref=e869]
+                  - separator "Drag to change duration" [ref=e870]
+          - generic [ref=e873]:
+            - generic:
+              - group "Kontak":
+                - generic:
+                  - separator "Drag to trim start" [ref=e876]
+                  - separator "Drag to change duration" [ref=e877]
+          - generic [ref=e880]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=e883]
+                  - separator "Drag to change duration" [ref=e884]
+          - generic [ref=e887]:
+            - generic:
+              - group "orange-gallery.m4a"

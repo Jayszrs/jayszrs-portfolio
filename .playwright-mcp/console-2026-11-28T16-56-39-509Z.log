@@ -1,0 +1,63 @@
+[    2778ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3306/bundle.js:37987
+[   34332ms] [LOG] [Fast refresh] ./src/OrangeGallery.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[   35914ms] [LOG] [Fast refresh] ./src/OrangeGallery.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[   35914ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[   63180ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/orange-gallery.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  571527ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/orange-gallery.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  852517ms] [LOG] [Fast refresh] ./src/OrangeGallery.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  852517ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  852833ms] [ERROR] Error: Cannot find module './studio-film.css'
+    at __rspack_missing_module (http://localhost:3306/main.2d927716337a8d6b.hot-update.js:139:53)
+    at ./src/StudioFilm.tsx (http://localhost:3306/main.2d927716337a8d6b.hot-update.js:139:145)
+    at __webpack_require__ (http://localhost:3306/bundle.js:303540:29)
+    at fn (http://localhost:3306/bundle.js:303732:10)
+    at ./src/Root.tsx (http://localhost:3306/main.2d927716337a8d6b.hot-update.js:11:49)
+    at __webpack_require__ (http://localhost:3306/bundle.js:303540:29)
+    at Object._requireSelf [as require] (http://localhost:3306/bundle.js:303773:4)
+    at Object.apply (http://localhost:3306/bundle.js:304607:11)
+    at http://localhost:3306/bundle.js:303996:25
+    at Array.forEach (<anonymous>)
+    at internalApply (http://localhost:3306/bundle.js:303994:10)
+    at Object.hotApply [as apply] (http://localhost:3306/bundle.js:303958:9)
+    at check (http://localhost:3306/bundle.js:78493:61) @ http://localhost:3306/bundle.js:84666
+[  852845ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  852845ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  890206ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  890206ms] [LOG] [Fast refresh] ./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  890206ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  890206ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  890399ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[  962845ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 1026449ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 1030649ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 1509502ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 1509673ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2288456ms] [LOG] [Fast refresh] ./src/OrangeGallery.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2288456ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2288456ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2325754ms] [ERROR] Error:   × Module build failed:
+  ╰─▶   × Rspack FS Error: IO error: failed to open file `C:\Users\jaela\Downloads\Project2 Web\jayszrs-portfolio\motion\jay-landscape\src\studio-film.css`: The process cannot access the file because it is being used by another process. (os error 32), failed to read C:\Users\jaela\Downloads\Project2 Web\jayszrs-portfolio\motion\jay-landscape\src\studio-film.css
+      
+
+    at ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css (http://localhost:3306/main.b93711b8d0eb3fa7.hot-update.js:3:7)
+    at __webpack_require__ (http://localhost:3306/bundle.js:303540:29)
+    at fn (http://localhost:3306/bundle.js:303732:10)
+    at Module.<anonymous> (http://localhost:3306/main.a6c3f9abfafe5fde.hot-update.js:149:110)
+    at Object.apply (http://localhost:3306/bundle.js:304560:22)
+    at http://localhost:3306/bundle.js:303996:25
+    at Array.forEach (<anonymous>)
+    at internalApply (http://localhost:3306/bundle.js:303994:10)
+    at Object.hotApply [as apply] (http://localhost:3306/bundle.js:303958:9)
+    at check (http://localhost:3306/bundle.js:78493:61) @ http://localhost:3306/bundle.js:84666
+[ 2325759ms] [WARNING] Ignored an error while updating module ./src/studio-film.css (accept-errored) @ http://localhost:3306/bundle.js:78464
+[ 2325762ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2325805ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3306/api/file-source?f=.%2Fnode_modules%2Fcss-loader%2Fdist%2Fcjs.js%3F%3FruleSet%5B1%5D.rules%5B1%5D.use%5B1%5D!.%2Fsrc%2Fstudio-film.css:0
+[ 2325847ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2475591ms] [LOG] [Fast refresh] ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./src/studio-film.css fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2626691ms] [LOG] [Fast refresh] ./src/OrangeGallery.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2626692ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2626693ms] [LOG] [Fast refresh] ./src/Root.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 2800103ms] [LOG] [Fast refresh] ./src/StudioFilm.tsx fast refreshed. @ http://localhost:3306/bundle.js:78550
+[ 3197687ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:3306/events:0
+[ 3198067ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:3306/api/unsubscribe-from-default-props:0
+[ 3198074ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:3306/api/unsubscribe-from-sequence-props:0

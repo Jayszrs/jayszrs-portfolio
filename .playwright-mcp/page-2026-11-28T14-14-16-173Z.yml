@@ -1,0 +1,270 @@
+- generic [ref=f4e2]:
+  - generic [ref=f4e5]:
+    - generic [ref=f4e6]:
+      - button "Collapse left sidebar" [expanded] [ref=f4e9]
+      - generic [ref=f4e13]:
+        - button "Remotion" [ref=f4e14]
+        - button "File" [ref=f4e18]
+        - button "View" [ref=f4e19]
+        - button "Composition" [ref=f4e20]
+        - button "Tools" [ref=f4e21]
+        - button "Help" [ref=f4e22]
+    - group "C:\\Users\\jaela\\Downloads\\Project2 Web\\jayszrs-portfolio\\motion\\jay-landscape" [ref=f4e23]:
+      - text: jay-landscape
+      - generic [ref=f4e26]:
+        - button "Open in Code" [ref=f4e28]
+        - button "Open in..." [ref=f4e32]
+    - generic [ref=f4e35]:
+      - button "Settings" [ref=f4e37]
+      - button "Collapse right sidebar" [expanded] [ref=f4e42]
+  - generic [ref=f4e47]:
+    - generic [ref=f4e49]:
+      - generic [ref=f4e51]:
+        - generic [ref=f4e53]:
+          - generic [ref=f4e55]:
+            - button "Compositions" [ref=f4e56]
+            - button "Assets" [ref=f4e57]
+          - generic [ref=f4e58]:
+            - generic [ref=f4e59]:
+              - button [ref=f4e60]:
+                - text: Search...
+                - img "Ctrl+K" [ref=f4e61]
+              - button "More composition actions" [ref=f4e64]
+            - generic [ref=f4e71]:
+              - generic "JayLandscape" [ref=f4e72]
+              - button "More actions" [ref=f4e79]
+              - button "Render" [ref=f4e83]
+        - separator "Left sidebar width" [ref=f4e86]
+        - generic [ref=f4e88]:
+          - generic [ref=f4e90]:
+            - generic [ref=f4e94]:
+              - button "JayLandscape" [ref=f4e95]
+              - button "Close JayLandscape tab" [ref=f4e98]
+            - generic [ref=f4e118]:
+              - generic [ref=f4e119]: Halo,
+              - generic [ref=f4e120]: gue
+              - generic [ref=f4e121]: Jaelani.
+          - separator "Preview area width" [ref=f4e122]
+          - generic [ref=f4e124]:
+            - generic [ref=f4e126]:
+              - button "Composition" [ref=f4e127]
+              - button "Jobs" [ref=f4e129]
+            - generic [ref=f4e132]:
+              - generic [ref=f4e133]:
+                - group "Inspector source location" [ref=f4e137]:
+                  - group "JayLandscape" [ref=f4e139]
+                  - generic [ref=f4e142]:
+                    - button "Composition" [ref=f4e147]
+                    - button "Component" [ref=f4e155]
+                    - button "Copy context for agents" [ref=f4e159]
+                - button "Collapse Config" [expanded] [ref=f4e165]:
+                  - generic [ref=f4e166]: Config
+                - generic [ref=f4e171]:
+                  - generic [ref=f4e172]:
+                    - button "Choose width preset" [ref=f4e176]:
+                      - generic [ref=f4e177]: Width
+                    - button "Width" [ref=f4e180]:
+                      - generic [ref=f4e181]: 1920px
+                  - generic [ref=f4e182]:
+                    - button "Choose height preset" [ref=f4e186]:
+                      - generic [ref=f4e187]: Height
+                    - button "Height" [ref=f4e190]:
+                      - generic [ref=f4e191]: 1080px
+                  - generic [ref=f4e192]:
+                    - button "Choose duration preset" [ref=f4e196]:
+                      - generic [ref=f4e197]: Duration
+                    - button "Duration" [ref=f4e201]:
+                      - generic [ref=f4e202]: 00:30.00
+                  - generic [ref=f4e203]:
+                    - button "Choose frame rate preset" [ref=f4e207]:
+                      - generic [ref=f4e208]: Frame Rate
+                    - button "Frame Rate" [ref=f4e211]:
+                      - generic [ref=f4e212]: 30fps
+              - generic [ref=f4e213]:
+                - generic [ref=f4e215]:
+                  - button "Collapse Default Props" [expanded] [ref=f4e216]:
+                    - generic [ref=f4e217]: Default Props
+                  - generic [ref=f4e220]:
+                    - button "Schema" [pressed] [ref=f4e221]
+                    - button "JSON" [ref=f4e222]
+                - generic [ref=f4e230]:
+                  - generic [ref=f4e231]:
+                    - generic [ref=f4e232]: "name:"
+                    - textbox "name" [ref=f4e235]: Jaelani
+                  - generic [ref=f4e236]:
+                    - generic [ref=f4e237]: "handle:"
+                    - textbox "handle" [ref=f4e240]: "@jayszrs"
+              - button "Collapse Actions" [expanded] [ref=f4e243]:
+                - generic [ref=f4e244]: Actions
+              - generic [ref=f4e249]:
+                - button "Add Solid" [ref=f4e250]
+                - button "Add text" [ref=f4e255]
+                - button "Add asset..." [ref=f4e260]
+                - button "Add composition..." [ref=f4e267]
+                - button "Generate with agent..." [ref=f4e273]
+                - button "Browse Elements" [ref=f4e278]
+      - generic [ref=f4e283]:
+        - generic [ref=f4e286]:
+          - button "Zoom" [ref=f4e290]:
+            - group [ref=f4e293]: Fit
+          - button "Playback rate" [ref=f4e299]:
+            - group [ref=f4e302]: 1x
+        - button "Loop" [pressed] [ref=f4e307]
+        - button "Mute video" [ref=f4e312]
+        - generic [ref=f4e315]:
+          - generic [ref=f4e316]:
+            - button "In point" [disabled]
+          - button "Out point" [ref=f4e318]
+        - generic [ref=f4e321]:
+          - button "Go to beginning" [ref=f4e323]
+          - button "Go back 1 frame" [ref=f4e327]
+          - button "Play" [ref=f4e331]
+          - button "Go forward 1 frame" [ref=f4e335]
+        - button "Show transparency as checkerboard" [pressed] [ref=f4e340]
+        - button "Disable snapping" [pressed] [ref=f4e345]
+        - button "View options" [ref=f4e351]
+        - button "Enter fullscreen preview" [ref=f4e356]
+        - generic [ref=f4e361]:
+          - button "Export the current composition (R)" [ref=f4e362]:
+            - generic [ref=f4e363]: Render
+          - button "Select render type" [ref=f4e367]
+    - separator "Preview height" [ref=f4e370]
+    - region "Timeline" [ref=f4e373]:
+      - generic [ref=f4e376]:
+        - generic [ref=f4e378]:
+          - generic [ref=f4e384]:
+            - generic [ref=f4e386]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=f4e387]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=f4e388]
+            - generic [ref=f4e392]: <AbsoluteFill>
+          - generic [ref=f4e403]:
+            - generic [ref=f4e405]:
+              - button "Show <AbsoluteFill>" [pressed] [ref=f4e406]
+              - button "Collapse children of <AbsoluteFill>" [expanded] [ref=f4e407]
+            - generic [ref=f4e411]: <AbsoluteFill>
+          - generic [ref=f4e422]:
+            - button "Show <Img>" [pressed] [ref=f4e425]
+            - generic [ref=f4e427]:
+              - generic [ref=f4e428]: <Img>
+              - group "blue-field.jpg" [ref=f4e435]
+          - generic [ref=f4e441]:
+            - button "Show <Img>" [pressed] [ref=f4e444]
+            - generic [ref=f4e446]:
+              - generic [ref=f4e447]:
+                - group "<Img>" [ref=f4e449]
+                - group "3 other programmatically duplicated instances are hidden" [ref=f4e450]: "+3"
+              - group "pearl-asterisk.png" [ref=f4e454]
+          - generic [ref=f4e460]:
+            - generic [ref=f4e462]:
+              - button "Show Perkenalan dan profesi" [pressed] [ref=f4e463]
+              - button "Collapse children of Perkenalan dan profesi" [expanded] [ref=f4e464]
+            - generic [ref=f4e468]: Perkenalan dan profesi
+          - generic [ref=f4e479]:
+            - button "Show <AbsoluteFill>" [pressed] [ref=f4e482]
+            - generic [ref=f4e484]: <AbsoluteFill>
+          - generic [ref=f4e495]:
+            - button "Show Kartu keahlian dan pengantar karya" [pressed] [ref=f4e498]
+            - generic [ref=f4e500]: Kartu keahlian dan pengantar karya
+          - generic [ref=f4e511]:
+            - generic [ref=f4e513]:
+              - button "Show Everything U Are" [pressed] [ref=f4e514]
+              - button "Collapse children of Everything U Are" [expanded] [ref=f4e515]
+            - generic [ref=f4e520]:
+              - group "Everything U Are" [ref=f4e522]
+              - group "2 other programmatically duplicated instances are hidden" [ref=f4e523]: "+2"
+          - generic [ref=f4e535]:
+            - group "everything-u-are.mp4" [ref=f4e538]
+            - group "everything-u-are.mp4" [ref=f4e541]
+          - generic [ref=f4e552]:
+            - group "nina.mp4" [ref=f4e555]
+            - group "nina.mp4" [ref=f4e558]
+          - generic [ref=f4e569]:
+            - group "satu-hari-lagi.mp4" [ref=f4e572]
+            - group "satu-hari-lagi.mp4" [ref=f4e575]
+          - generic [ref=f4e581]:
+            - button "Show Kontak" [pressed] [ref=f4e584]
+            - generic [ref=f4e586]: Kontak
+          - generic [ref=f4e602]:
+            - group "music.mp3" [ref=f4e605]
+            - group "music.mp3" [ref=f4e608]
+          - generic [ref=f4e619]:
+            - group "interface.wav" [ref=f4e622]
+            - group "interface.wav" [ref=f4e625]
+        - generic [ref=f4e627]:
+          - generic [ref=f4e628]:
+            - button "0" [ref=f4e630]:
+              - generic [ref=f4e631]: 00:00.00
+            - button "Show timeline ticks as frames" [ref=f4e633]: "0"
+          - generic [ref=f4e634]:
+            - button "Zoom out timeline" [ref=f4e636]
+            - slider "Timeline zoom (1.1px/frame)" [ref=f4e639]: "0"
+            - button "Zoom in timeline" [ref=f4e641]
+        - separator "Timeline labels width" [ref=f4e644]
+        - generic [ref=f4e649]:
+          - generic [ref=f4e652]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e655]
+                  - separator "Drag to change duration" [ref=f4e656]
+          - generic [ref=f4e659]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e662]
+                  - separator "Drag to change duration" [ref=f4e663]
+          - generic [ref=f4e666]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e671]
+                  - separator "Drag to change duration" [ref=f4e672]
+          - generic [ref=f4e675]:
+            - generic:
+              - group "<Img>":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e680]
+                  - separator "Drag to change duration" [ref=f4e681]
+          - generic [ref=f4e684]:
+            - generic:
+              - group "Perkenalan dan profesi":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e687]
+                  - separator "Drag to change duration" [ref=f4e688]
+          - generic [ref=f4e691]:
+            - generic:
+              - group "<AbsoluteFill>":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e694]
+                  - separator "Drag to change duration" [ref=f4e695]
+          - generic [ref=f4e698]:
+            - generic:
+              - group "Kartu keahlian dan pengantar karya":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e701]
+                  - separator "Drag to change duration" [ref=f4e702]
+          - generic [ref=f4e705]:
+            - generic:
+              - group "Everything U Are":
+                - separator "Drag to trim start" [ref=f4e708]
+          - generic [ref=f4e711]:
+            - generic:
+              - group "everything-u-are.mp4"
+          - generic [ref=f4e721]:
+            - generic:
+              - group "nina.mp4"
+          - generic [ref=f4e731]:
+            - generic:
+              - group "satu-hari-lagi.mp4"
+          - generic [ref=f4e741]:
+            - generic:
+              - group "Kontak":
+                - generic:
+                  - separator "Drag to trim start" [ref=f4e744]
+                  - separator "Drag to change duration" [ref=f4e745]
+          - generic [ref=f4e748]:
+            - generic:
+              - group "music.mp3"
+          - generic [ref=f4e754]:
+            - generic:
+              - group "interface.wav"
