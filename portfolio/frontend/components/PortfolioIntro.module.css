@@ -38,11 +38,11 @@
   :global(html):not(:has(:target)) .firstFrame {
     display: block;
     z-index: 9999;
-    background: #fff url('/media/tur-portofolio.webp?v=white-orange-edit') center / cover no-repeat;
+    background: #fff url('/media/tur-portofolio.webp?v=white-orange-v3') center / cover no-repeat;
   }
 }
 @media (orientation: portrait) {
-  :global(html):not(:has(:target)) .firstFrame { background-image: url('/media/tur-portofolio-vertikal.webp?v=white-orange-edit'); }
+  :global(html):not(:has(:target)) .firstFrame { background-image: url('/media/tur-portofolio-vertikal.webp?v=white-orange-v3'); }
 }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5), (min-aspect-ratio: 21/9), (max-aspect-ratio: 2/5) {
   .screen video { object-fit: contain; }

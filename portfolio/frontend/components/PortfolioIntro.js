@@ -5,7 +5,7 @@ import { Volume2 } from "lucide-react";
 import styles from "./PortfolioIntro.module.css";
 
 const filmBase = "/media/tur-portofolio";
-const version = "white-orange-edit";
+const version = "white-orange-v3";
 const portraitQuery = "(orientation: portrait)";
 const mediaUrl = (portrait, extension) => `${filmBase}${portrait ? "-vertikal" : ""}.${extension}?v=${version}`;
 
