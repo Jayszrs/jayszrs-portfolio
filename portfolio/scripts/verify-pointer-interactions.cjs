@@ -23,6 +23,13 @@ async function verify() {
       await page.waitForTimeout(100);
       await card.evaluate(node => node.scrollIntoView({ behavior: "instant", block: "center" }));
       const before = await card.boundingBox();
+      const anchorsBeforeDrag = await card.evaluate(node => {
+        const stage = node.offsetParent.getBoundingClientRect();
+        return [...document.querySelectorAll(".lanyard-rope [data-lanyard-strand]")].map(strap => {
+          const point = strap.getPointAtLength(0).matrixTransform(strap.getScreenCTM());
+          return { x: point.x - stage.x, y: point.y - stage.y };
+        });
+      });
       const x = before.x + before.width * .5;
       const y = before.y + before.height * .4;
       assert.ok(y > 0 && y < height, "Test pointer must start inside the viewport");
@@ -64,21 +71,23 @@ async function verify() {
       const liftedMarker = await card.locator("[data-grab-marker]").boundingBox();
       const liftedError = Math.hypot(liftedMarker.x + liftedMarker.width / 2 - leftX, liftedMarker.y + liftedMarker.height / 2 - liftedY);
       assert.ok(liftedError < 16, `${name}: reverse/lift must track the same point, error ${liftedError.toFixed(1)}px`);
-      const attachmentError = await card.evaluate(node => {
+      const attachmentError = await card.evaluate((node, anchors) => {
         const ropes = [...document.querySelectorAll(".lanyard-rope [data-lanyard-strand]")];
         if (ropes.length !== 2) throw new Error("Both fabric straps must be rendered");
         const matrix = new DOMMatrix(getComputedStyle(node).transform);
         const origin = getComputedStyle(node).transformOrigin.split(" ").map(parseFloat);
         const parent = node.offsetParent.getBoundingClientRect();
-        return Math.max(...ropes.map(rope => {
+        return Math.max(...ropes.map((rope, index) => {
           const end = rope.getPointAtLength(rope.getTotalLength());
           const screen = new DOMPoint(end.x, end.y).matrixTransform(rope.getScreenCTM());
           const start = rope.getPointAtLength(0);
           const anchor = new DOMPoint(start.x, start.y).matrixTransform(rope.getScreenCTM());
-          if (Math.abs(anchor.y - parent.y) > 1) throw new Error("Fabric top ends must stay pinned to the stage ceiling");
+          if (Math.hypot(anchor.x - parent.x - anchors[index].x, anchor.y - parent.y - anchors[index].y) > 1) {
+            throw new Error("Fabric top ends must stay pinned while the card is dragged");
+          }
           return Math.hypot(screen.x - (parent.x + node.offsetLeft + origin[0] + matrix.e), screen.y - (parent.y + node.offsetTop + origin[1] + matrix.f));
         }));
-      });
+      }, anchorsBeforeDrag);
       assert.ok(attachmentError < 2, `${name}: rope endpoint must stay attached to the rotating clasp`);
       tracking.push({ name, forwardError: Number(followError.toFixed(2)), reverseError: Number(liftedError.toFixed(2)), attachmentError: Number(attachmentError.toFixed(2)) });
       await page.screenshot({ path: path.join(review, `${name}-rope-bend.png`) });

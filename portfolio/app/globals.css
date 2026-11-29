@@ -224,12 +224,12 @@ body {
 .lanyard-stage:not([data-physics])::before {
   left: calc(50% - 8px);
   transform: rotate(-14deg);
-  background: linear-gradient(#67362a, #281b17);
+  background: linear-gradient(#eeede9, #c5c4bf);
 }
 .lanyard-stage:not([data-physics])::after {
   left: calc(50% - 7px);
   transform: rotate(14deg);
-  background: linear-gradient(#a9482b, #ee6237 50%, #a5371d);
+  background: linear-gradient(#faf9f6, #d4d3ce);
 }
 .lanyard-rope { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
 .lanyard-stage[data-physics] .lanyard-rope { visibility: visible; }
@@ -272,7 +272,7 @@ body {
 .lanyard-badge:active { cursor: grabbing; }
 .lanyard-badge { touch-action: none; user-select: none; -webkit-user-select: none; }
 .lanyard-badge img { -webkit-user-drag: none; }
-.lanyard-rope { overflow: visible; filter: drop-shadow(1px 0 0 #ff956e60) drop-shadow(3px 6px 4px #080302a0); }
+.lanyard-rope { overflow: visible; filter: drop-shadow(1px 0 0 #eeede666) drop-shadow(3px 6px 4px #080302a0); }
 .mouse-scroll-track { cursor: grab; touch-action: pan-x pan-y; }
 .mouse-scroll-track[data-dragging="true"], .mouse-scroll-track[data-dragging="true"] * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .mouse-scroll-track[data-dragging="true"] { scroll-behavior: auto; }

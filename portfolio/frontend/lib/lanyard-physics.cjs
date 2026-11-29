@@ -207,4 +207,4 @@ function fitLanyardView(pose, width, height, padding = 12, pointer = null) {
   return { scale, x: clamp(width / 2 * (1 - scale), padding - minX * scale, width - padding - maxX * scale), y: clamp(0, padding - minY * scale, height - padding - maxY * scale) };
 }
 
-module.exports = { createLanyardPhysics, ropePath, ribbonPath, ribbonPoints, fitLanyardView };
+module.exports = { createLanyardPhysics, ropePath, ribbonPath, fitLanyardView };

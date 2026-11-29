@@ -34,21 +34,24 @@ const fragmentSource = `
     float selvage = 1.0 - smoothstep(0.30, 1.15, min(across, 18.0 - across));
     float stitching = smoothstep(.8, 1.12, min(across, 18.0 - across))
       * (1.0 - smoothstep(1.36, 1.72, min(across, 18.0 - across)));
-    vec3 outside = vec3(0.96, 0.32, 0.11);
-    vec3 inside = vec3(0.29, 0.12, 0.075);
+    vec3 outside = vec3(0.96, 0.955, 0.93);
+    vec3 inside = vec3(0.72, 0.72, 0.70);
     vec3 cloth = mix(inside, outside, vCloth.z);
-    cloth *= 0.30 + 0.59 * diffuse + 0.25 * edge;
-    cloth *= 0.94 + 0.048 * weave + 0.055 * ribs;
-    cloth = mix(cloth, cloth * 0.58 + vec3(0.14, 0.038, 0.013), selvage * 0.68);
-    cloth += stitching * (0.04 + ribs * 0.12) * vec3(.95, .42, .25) * vCloth.z;
-    cloth += gloss * vec3(0.15, 0.077, 0.044) * (0.50 + 0.50 * ribs);
+    float printLine = 1.0 - smoothstep(.31, .77, abs(mod(along - across * 1.25, 31.0) - 15.5));
+    vec2 motif = vec2(across - 9.0, mod(along + across * .37, 35.0) - 17.5);
+    float printMark = 1.0 - smoothstep(.4, .9, abs(abs(motif.x) + abs(motif.y) - 2.15));
+    cloth *= 1.0 - vCloth.z * (.073 * printLine + .079 * printMark);
+    cloth *= 0.56 + 0.39 * diffuse + 0.16 * edge;
+    cloth *= 0.97 + 0.024 * weave + 0.027 * ribs;
+    cloth = mix(cloth, cloth * .86, selvage);
+    cloth += stitching * (.023 + ribs * .044);
+    cloth += gloss * vec3(.085, .085, .08) * (0.72 + 0.28 * ribs);
     gl_FragColor = vec4(cloth, 1.0);
   }
 `;
 
 const topPadding = 72;
 const subdivisions = 4;
-const capSegments = 20;
 const thickness = 1.25;
 
 const unit = (x, y, z) => {
@@ -75,33 +78,44 @@ function strand(points, direction, view, tilt) {
     const progress = sample / segments;
     const taper = Math.min(1, (1 - progress) / .18);
     const bend = Math.sin(Math.PI * progress);
-    const twist = direction === -1 ? .87 + .47 * bend : .3 + .36 * bend;
-    const drape = -12 * (1 - progress) ** 1.4 + (direction === -1 ? -8 : 3) * bend;
+    const twist = direction === -1 ? .3 + .24 * bend : .62 + .35 * bend;
     return {
-      x: view.x + (curve(points, index, t, "x") + drape) * view.scale,
+      x: view.x + curve(points, index, t, "x") * view.scale,
       y: topPadding + view.y + curve(points, index, t, "y") * view.scale,
-      z: direction * (19 * (1 - progress) ** .7 + 6 * bend) * view.scale,
-      width: (9 + 9 * taper) * view.scale,
+      z: direction * (11 * (1 - progress) ** .7 + 4 * bend) * view.scale,
+      width: (12 + 6 * taper) * view.scale,
       turn: twist + tilt * bend / 23,
-      outside: direction === 1 ? 1 : .70,
+      outside: direction === -1 ? 1 : .92,
     };
   });
 }
 
-function connect(left, right, halfOpening) {
-  return Array.from({ length: capSegments - 1 }, (_, index) => {
-    const t = (index + 1) / capSegments;
-    const rest = 1 - t;
-    const easing = t * t * (3 - 2 * t);
-    return {
-      x: left.x + (right.x - left.x) * easing,
-      y: left.y - 3 * halfOpening * t * rest * (1.35 * rest + 1.22 * t),
-      z: left.z + (right.z - left.z) * easing + 5 * Math.sin(Math.PI * t),
-      width: left.width + (right.width - left.width) * easing,
-      turn: left.turn + (right.turn - left.turn) * easing - .38 * Math.sin(Math.PI * t),
-      outside: left.outside + (right.outside - left.outside) * easing,
-    };
-  });
+function mixCenter(from, to, t) {
+  return {
+    x: from.x + (to.x - from.x) * t,
+    y: from.y + (to.y - from.y) * t,
+    z: from.z + (to.z - from.z) * t,
+    width: from.width + (to.width - from.width) * t,
+    turn: from.turn + (to.turn - from.turn) * t,
+    outside: from.outside + (to.outside - from.outside) * t,
+  };
+}
+
+function roundedCorner(start, corner, end) {
+  return [0, .25, .5, .75, 1].map(t =>
+    mixCenter(mixCenter(start, corner, t), mixCenter(corner, end, t), t)
+  );
+}
+
+function connect(left, right) {
+  const leftCorner = left.shift();
+  const rightCorner = right.shift();
+  const leftAcross = mixCenter(leftCorner, rightCorner, .075);
+  const rightAcross = mixCenter(rightCorner, leftCorner, .075);
+  return [
+    ...roundedCorner(mixCenter(leftCorner, left[0], .8), leftCorner, leftAcross),
+    ...roundedCorner(rightAcross, rightCorner, mixCenter(rightCorner, right[0], .8)),
+  ];
 }
 
 function makeRings(centers, scale) {
@@ -201,11 +215,11 @@ export function createLanyardFabric(canvas) {
       gl.uniform2f(sizeLocation, width, height + topPadding);
       gl.uniform2f(centerLocation, width / 2, topPadding);
     },
-    draw(leftPoints, rightPoints, halfOpening, view, tilt) {
+    draw(leftPoints, rightPoints, view, tilt) {
       if (gl.isContextLost()) return false;
       const left = strand(leftPoints, -1, view, tilt);
       const right = strand(rightPoints, 1, view, tilt);
-      const cap = connect(left[0], right[0], halfOpening);
+      const cap = connect(left, right);
       const rings = makeRings(left.reverse().concat(cap, right), view.scale);
       const required = (rings.length - 1) * 4 * 6 * 9;
       if (vertices.length !== required) {

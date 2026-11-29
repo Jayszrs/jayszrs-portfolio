@@ -2,7 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import { createLanyardFabric } from "./lanyard-fabric";
-import { createLanyardPhysics, ropePath, ribbonPoints, fitLanyardView } from "./lanyard-physics.cjs";
+import { createLanyardPhysics, ropePath, fitLanyardView } from "./lanyard-physics.cjs";
+
+function strapSide(points, x, y, scale) {
+  return points.map((point, index) => {
+    const remaining = 1 - index / (points.length - 1);
+    return {
+      x: point.x + x * remaining / scale,
+      y: point.y + y * remaining / scale,
+    };
+  });
+}
 
 export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, fabricCanvas, enabled, reduced, onDragChange }) {
   const controller = useRef(null);
@@ -34,16 +44,15 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       ropePoints[0] = { x: (measuredWidth / 2 - view.x) / view.scale, y: -view.y / view.scale };
       const d = ropePath(ropePoints);
       rope.current?.setAttribute("d", d);
-      const halfOpening = Math.min(42, measuredWidth * .135);
-      const anchor = measuredWidth / 2;
-      const leftPoints = ribbonPoints(ropePoints, 1, view.scale, halfOpening);
-      const rightPoints = ribbonPoints(ropePoints, -1, view.scale, halfOpening);
+      const fit = Math.min(1, measuredWidth / 350);
+      const leftPoints = strapSide(ropePoints, -103 * fit, -23 * fit, view.scale);
+      const rightPoints = strapSide(ropePoints, -37 * fit, -44 * fit, view.scale);
       leftEdge.current?.setAttribute("d", ropePath(leftPoints));
       rightEdge.current?.setAttribute("d", ropePath(rightPoints));
-      const left = anchor - halfOpening;
-      const right = anchor + halfOpening;
-      loop.current?.setAttribute("d", `M${left} 4 V0 C${left} -${halfOpening * 1.35} ${right} -${halfOpening * 1.22} ${right} 0 V4`);
-      if (fabric?.draw(leftPoints, rightPoints, halfOpening, view, pose.tilt)) {
+      const left = leftPoints[0];
+      const right = rightPoints[0];
+      loop.current?.setAttribute("d", `M${view.x + left.x * view.scale} ${view.y + left.y * view.scale} L${view.x + right.x * view.scale} ${view.y + right.y * view.scale}`);
+      if (fabric?.draw(leftPoints, rightPoints, view, pose.tilt)) {
         if (root.dataset.fabricRenderer !== "webgl") root.dataset.fabricRenderer = "webgl";
       }
       card.style.transform = `translate3d(${view.x + pose.hook.x * view.scale - pose.cardWidth / 2}px,${view.y + pose.hook.y * view.scale + pose.attachment}px,0) scale(${view.scale}) rotate(${pose.angle}deg)`;

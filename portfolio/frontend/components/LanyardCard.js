@@ -60,23 +60,21 @@ export default function LanyardCard({ profile }) {
       <svg className="lanyard-rope" width="100%" height="100%" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id={`${clipId}-rear`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#8a422c" />
-            <stop offset=".25" stopColor="#41251e" />
-            <stop offset=".58" stopColor="#6c3020" />
-            <stop offset="1" stopColor="#251513" />
+            <stop stopColor="#f5f4ef" />
+            <stop offset=".3" stopColor="#e7e6e0" />
+            <stop offset=".7" stopColor="#deddd8" />
+            <stop offset="1" stopColor="#c5c4bf" />
           </linearGradient>
           <linearGradient id={`${clipId}-face`} x1="1" y1="0" x2="0" y2="1">
-            <stop stopColor="#a9482b" />
-            <stop offset=".24" stopColor="#f46b3a" />
-            <stop offset=".52" stopColor="#da4824" />
-            <stop offset=".76" stopColor="#a5371d" />
-            <stop offset="1" stopColor="#623125" />
+            <stop stopColor="#eeede9" />
+            <stop offset=".3" stopColor="#dbdad5" />
+            <stop offset=".7" stopColor="#eeede9" />
+            <stop offset="1" stopColor="#b6b5af" />
           </linearGradient>
           <linearGradient id={`${clipId}-loop`} x1="0" y1="0" x2="1" y2="0">
-            <stop stopColor="#8a422c" />
-            <stop offset=".34" stopColor="#9a563f" />
-            <stop offset=".73" stopColor="#dc5b35" />
-            <stop offset="1" stopColor="#a9482b" />
+            <stop stopColor="#e9e8e2" />
+            <stop offset=".45" stopColor="#faf9f6" />
+            <stop offset="1" stopColor="#e3e2dc" />
           </linearGradient>
         </defs>
         <g ref={rigging}>
@@ -84,7 +82,7 @@ export default function LanyardCard({ profile }) {
           <path ref={leftEdge} className="lanyard-fabric lanyard-fabric--back" data-lanyard-strand="left" d="M208 0L250 220" stroke={`url(#${clipId}-rear)`} strokeWidth="16" />
           <path ref={rightEdge} className="lanyard-fabric" data-lanyard-strand="right" d="M292 0L250 220" stroke={`url(#${clipId}-face)`} strokeWidth="16" />
         </g>
-        <path ref={loop} className="lanyard-loop" stroke={`url(#${clipId}-loop)`} strokeWidth="16" />
+        <path ref={loop} className="lanyard-loop" stroke={`url(#${clipId}-loop)`} strokeWidth="16" strokeLinecap="round" />
       </svg>
       <figure
         ref={badge}
