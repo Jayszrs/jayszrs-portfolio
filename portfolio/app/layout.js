@@ -9,6 +9,14 @@ const siteName = "Jay Szrs Portfolio";
 const personName = "Jaelani Surya Saputra";
 const siteDescription = HOME_DESCRIPTION;
 
+const atmosphereGlyphs = {
+  monitor: "M3 5h18v12H3z M8 21h8 M12 17v4",
+  code: "m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20",
+  chat: "M5 4h14a2 2 0 0 1 2 2v10H9l-5 4V6z",
+  phone: "M6 3h12v18H6z M11 17h2",
+  cube: "m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+};
+
 const jakarta = localFont({
   src: "./fonts/PlusJakartaSans-Variable.woff2",
   weight: "400 800",
@@ -102,7 +110,13 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#0a0909" />
       </head>
       <body className="bg-paper text-ink font-body antialiased">
-        <div className="site-atmosphere" aria-hidden="true" />
+        <div className="site-atmosphere" aria-hidden="true">
+          {Object.entries(atmosphereGlyphs).map(([shape, path]) => (
+            <svg key={shape} className="site-atmosphere-glyph" data-shape={shape} viewBox="0 0 24 24" focusable="false">
+              <path d={path} />
+            </svg>
+          ))}
+        </div>
         <DeferredLanguageSwitcher />
         {children}
         <Analytics />

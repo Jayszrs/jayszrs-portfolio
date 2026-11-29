@@ -71,9 +71,37 @@ body {
   box-shadow: inset 0 17px 88px #f34d242f, 0 0 50px #ff41272b;
 }
 
+.site-atmosphere-glyph {
+  position: absolute;
+  z-index: 1;
+  left: var(--glyph-x);
+  top: var(--glyph-y);
+  width: var(--glyph-size, 22px);
+  aspect-ratio: 1;
+  color: rgb(var(--grid-line) / .36);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translate(-50%, -50%) rotate(var(--glyph-tilt));
+}
+
+.site-atmosphere-glyph[data-shape="monitor"] { --glyph-x: 52%; --glyph-y: 25%; --glyph-tilt: -12deg; }
+.site-atmosphere-glyph[data-shape="code"] { --glyph-x: 94%; --glyph-y: 38%; --glyph-tilt: 13deg; }
+.site-atmosphere-glyph[data-shape="chat"] { --glyph-x: 3.5%; --glyph-y: 66%; --glyph-tilt: -12deg; --glyph-size: 17px; }
+.site-atmosphere-glyph[data-shape="phone"] { --glyph-x: 62%; --glyph-y: 83%; --glyph-tilt: 15deg; --glyph-size: 19px; }
+.site-atmosphere-glyph[data-shape="cube"] { --glyph-x: 79%; --glyph-y: 13%; --glyph-tilt: -10deg; --glyph-size: 16px; }
+
 @media (max-width: 640px) {
   .site-atmosphere::before { top: -22%; right: -49%; width: 125vw; }
   .site-atmosphere::after { bottom: -24%; left: -65%; width: 131vw; }
+  .site-atmosphere-glyph { width: 15px; }
+  .site-atmosphere-glyph[data-shape="monitor"] { --glyph-x: 92%; --glyph-y: 20%; }
+  .site-atmosphere-glyph[data-shape="code"] { --glyph-x: 96%; --glyph-y: 42%; }
+  .site-atmosphere-glyph[data-shape="chat"] { display: none; }
+  .site-atmosphere-glyph[data-shape="phone"] { --glyph-x: 76%; --glyph-y: 64%; }
+  .site-atmosphere-glyph[data-shape="cube"] { --glyph-x: 88%; --glyph-y: 87%; width: 13px; }
 }
 
 @media (forced-colors: active), print {
