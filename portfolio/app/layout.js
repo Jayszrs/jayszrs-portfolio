@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import DeferredLanguageSwitcher from "@/frontend/components/DeferredLanguageSwitcher";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL as siteUrl, HOME_TITLE, HOME_DESCRIPTION, pageMetadata } from '@/frontend/lib/site-metadata';
+import { SITE_THEME_COLORS, SITE_THEME_KEY } from "@/frontend/lib/site-theme";
 import "./globals.css";
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION || "W6pK9aCg_aupJMDlP49RhpLpzgAU0oRG5PWw6V13KKE";
@@ -107,7 +108,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id" data-theme="dark" className={jakarta.variable} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0a0909" />
+        <meta name="theme-color" content={SITE_THEME_COLORS.dark} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem(${JSON.stringify(SITE_THEME_KEY)})==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content=${JSON.stringify(SITE_THEME_COLORS.light)};}}catch{}` }} />
       </head>
       <body className="bg-paper text-ink font-body antialiased">
         <div className="site-atmosphere" aria-hidden="true">

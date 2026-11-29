@@ -7,8 +7,10 @@ import { createLanyardPhysics, ropePath, fitLanyardView } from "./lanyard-physic
 function strapSide(points, x, y, scale) {
   return points.map((point, index) => {
     const remaining = 1 - index / (points.length - 1);
+    const width = Math.min(1, remaining / .32);
+    const taper = width * width * (3 - 2 * width);
     return {
-      x: point.x + x * remaining / scale,
+      x: point.x + x * taper / scale,
       y: point.y + y * remaining / scale,
     };
   });
@@ -45,8 +47,8 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       const d = ropePath(ropePoints);
       rope.current?.setAttribute("d", d);
       const fit = Math.min(1, measuredWidth / 350);
-      const leftPoints = strapSide(ropePoints, -103 * fit, -23 * fit, view.scale);
-      const rightPoints = strapSide(ropePoints, -37 * fit, -44 * fit, view.scale);
+      const leftPoints = strapSide(ropePoints, -25 * fit, -29 * fit, view.scale);
+      const rightPoints = strapSide(ropePoints, 25 * fit, -29 * fit, view.scale);
       leftEdge.current?.setAttribute("d", ropePath(leftPoints));
       rightEdge.current?.setAttribute("d", ropePath(rightPoints));
       const left = leftPoints[0];
@@ -88,7 +90,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       dragCallback.current?.(false);
       const cardWidth = Math.max(170, Math.min(270, width * 0.7, width - 80));
       card.style.width = `${cardWidth}px`;
-      simulation = createLanyardPhysics({ width, height, cardWidth, cardHeight: cardWidth / 0.7, initialSwing: !mode.current.reduced });
+      simulation = createLanyardPhysics({ width, height, cardWidth, cardHeight: cardWidth / 0.7, initialSwing: false });
       fabric?.resize(width, height);
       draw(true); wake();
     };

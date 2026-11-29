@@ -36,10 +36,6 @@ function Title({close=false}:{close?:boolean}) {
     {close&&<p className="sf-url" style={{opacity:detail,translate:`0 ${(1-detail)*21}px`}}>jayszrs.my.id <span aria-hidden="true">↗</span></p>}
   </AbsoluteFill>;
 }
-function BrowserScreen({index}:{index:number}) {
-  const item=projects[index];
-  return <div className="sf-device"><div className="sf-chrome"><i/><i/><i/></div><Img src={source(item.image)} style={{objectFit:item.contain?'contain':'cover'}}/></div>;
-}
 function DemoCursor({from, target, click}: {from:number[]; target:number[]; click:number}) {
   const frame = useCurrentFrame();
   const travel = ease(frame, click-21, 21);
@@ -99,8 +95,8 @@ function Ribbons() {
   const distance=step*(projects.length-1)+card-width+margin*2;
   return <AbsoluteFill className="sf-ribbons">
     <div className="sf-ribbon-label">Galeri proyek</div>
-    <div className="sf-ribbon-track" style={{translate:`${margin-distance*travel}px 0`,rotate:'-1.2deg'}}>
-      {projects.map((p,i)=><div key={p.image} className="sf-ribbon" style={{width:card,left:i*step,top:(i%3)*24,translate:`0 ${(1-ease(f,i%6*3,24))*185}px`}}>
+    <div className="sf-ribbon-track" style={{translate:`${margin-distance*travel}px 0`}}>
+      {projects.map((p,i)=><div key={p.image} className="sf-ribbon" style={{width:card,left:i*step,translate:`0 ${(1-ease(f,i%4*2,20))*65}px`}}>
         <Img src={source(p.image)} style={{objectFit:p.contain?'contain':'cover',objectPosition:'center'}}/>
         <div><h2>{p.title}</h2><p>{p.note}</p></div>
       </div>)}
@@ -108,38 +104,48 @@ function Ribbons() {
     <div className="sf-gallery-progress"><i style={{scale:`${travel} 1`}}/></div>
   </AbsoluteFill>;
 }
-function Wall() {
-  const f=useCurrentFrame();
-  const {width,height}=useVideoConfig();
-  const phone=height>width;
-  const stride=phone?456:580;
-  const row=phone?340:353;
-  const track=(f/193)*stride*2;
-  return <AbsoluteFill className="sf-wall">
-    <div className="sf-wall-plane" style={{transform:`perspective(2600px) rotateX(13deg) rotateZ(-13deg) translate(${-stride-track}px,${-row*.72+f*.32}px)`}}>
-      {Array.from({length:42},(_,i)=>{const index=(i%7+(Math.floor(i/7)*3))%projects.length;
-        return <div key={i} className="sf-wall-screen" style={{left:(i%7)*stride,top:Math.floor(i/7)*row,width:stride-30,height:row-23}}><BrowserScreen index={index}/><b>{projects[index].title}</b></div>;})}
-    </div>
-    <div className="sf-wall-caption"><span key={Math.floor(f/97)} style={{translate:`0 ${(1-ease(f%97,0,17))*40}px`}}>{f<97?'Website & aplikasi':'Desain & teknologi'}</span></div>
+const selections = [
+  {heading: 'Website & aplikasi', items: [2, 11, 12]},
+  {heading: 'Desain & teknologi', items: [5, 7, 9]},
+];
+
+function ProjectSelection() {
+  const frame = useCurrentFrame();
+  const change = 97;
+  return <AbsoluteFill className="sf-selection">
+    {selections.map(({heading,items}, page) => {
+      const offset = frame - page*change;
+      const enter = ease(offset,0,17);
+      const leave = page === 0 ? ease(offset,change,17) : 0;
+      return <div key={heading} className="sf-selection-page" style={{opacity:enter*(1-leave),translate:`${(1-enter)*55-leave*55}px 0`}}>
+        <h2>{heading}</h2>
+        <div className="sf-selection-grid">
+          {items.map((id) => {
+            const item = projects[id];
+            return <article className="sf-selection-card" key={id}>
+              <Img src={source(item.image)} style={{objectFit:item.contain?'contain':'cover'}}/>
+              <h3>{item.title}</h3>
+            </article>;
+          })}
+        </div>
+      </div>;
+    })}
   </AbsoluteFill>;
 }
 
-const overlap = 19;
-type Entrance = 'diagonal' | 'from-bottom' | 'from-top' | 'aperture' | 'expand' | 'slide' | 'fold';
+const overlap = 16;
+type Entrance = 'diagonal' | 'from-bottom' | 'expand' | 'slide';
 const reveals: Record<Entrance, (p: number) => string> = {
   diagonal: p => `polygon(0 0, ${-10+123*p}% 0, ${-22+123*p}% 100%, 0 100%)`,
   'from-bottom': p => `inset(${100*(1-p)}% 0 0)`,
-  'from-top': p => `inset(0 0 ${100*(1-p)}%)`,
-  aperture: p => `circle(${127*p}% at 63% 55%)`,
   expand: p => `inset(${33*(1-p)}% ${50*(1-p)}%)`,
   slide: p => `inset(0 ${100*(1-p)}% 0 0)`,
-  fold: p => `polygon(0 0, 100% 0, 100% ${-18+120*p}%, 50% ${-6+120*p}%, 0 ${-18+120*p}%)`,
 };
 
 function Reveal({children, entrance, closing = false}: {children: ReactNode; entrance: Entrance; closing?: boolean}) {
   const f = useCurrentFrame();
   const progress = ease(f,0,overlap);
-  const leading = ease(f,0,overlap-3);
+  const leading = ease(f,0,overlap-2);
   return <>
     {f<overlap && <AbsoluteFill className={'sf-transition-edge'+(closing?' sf-transition-edge-close':'')} style={{clipPath:leading===1?'none':reveals[entrance](leading)}}/>}
     <AbsoluteFill style={{clipPath:progress===1?'none':reveals[entrance](progress)}}>
@@ -155,13 +161,13 @@ export function StudioFilm() {
     <Sequence durationInFrames={113+overlap} name="Pembuka"><Atmosphere/><Title/></Sequence>
     <Sequence from={113} durationInFrames={133+overlap} name="Katalog Fazma Stone"><Reveal entrance="diagonal"><Demo index={0} title="Batu alam," mark="dalam katalog."/></Reveal></Sequence>
     <Sequence from={246} durationInFrames={219+overlap} name="Deretan 14 proyek"><Reveal entrance="slide"><Ribbons/></Reveal></Sequence>
-    <Sequence from={465} durationInFrames={194+overlap} name="Galeri diagonal"><Reveal entrance="fold"><Wall/></Reveal></Sequence>
-    <Sequence from={659} durationInFrames={113+overlap} name="Aplikasi BisKita"><Reveal entrance="aperture"><Demo index={4} title="Rute dan jadwal" mark="di ponsel."/></Reveal></Sequence>
+    <Sequence from={465} durationInFrames={194+overlap} name="Pilihan proyek"><Reveal entrance="from-bottom"><ProjectSelection/></Reveal></Sequence>
+    <Sequence from={659} durationInFrames={113+overlap} name="Aplikasi BisKita"><Reveal entrance="expand"><Demo index={4} title="Rute dan jadwal" mark="di ponsel."/></Reveal></Sequence>
     <Sequence from={772} durationInFrames={102+overlap} name="Sistem kasir"><Reveal entrance="expand"><Demo index={3} title="Dari pesanan" mark="ke transaksi."/></Reveal></Sequence>
     <Sequence from={874} durationInFrames={166+overlap} name="Pengalaman kerja"><Reveal entrance="from-bottom"><Records title="Pengalaman kerja" polished rows={employment}/></Reveal></Sequence>
     <Sequence from={1040} durationInFrames={116+overlap} name="Pengalaman magang"><Reveal entrance="slide"><Records title="Pengalaman magang" polished rows={internships}/></Reveal></Sequence>
-    <Sequence from={1156} durationInFrames={151+overlap} name="Pendidikan"><Reveal entrance="from-top"><Records title="Pendidikan" polished rows={schools}/></Reveal></Sequence>
-    <Sequence from={1307} durationInFrames={167+overlap} name="Organisasi dan relawan"><Reveal entrance="expand"><Records compact title="Organisasi & kegiatan sukarela" polished rows={activities}/></Reveal></Sequence>
+    <Sequence from={1156} durationInFrames={151+overlap} name="Pendidikan"><Reveal entrance="slide"><Records title="Pendidikan" polished rows={schools}/></Reveal></Sequence>
+    <Sequence from={1307} durationInFrames={167+overlap} name="Organisasi dan relawan"><Reveal entrance="slide"><Records compact title="Organisasi & kegiatan sukarela" polished rows={activities}/></Reveal></Sequence>
     <Sequence from={1474} durationInFrames={146} name="Kontak"><Reveal entrance="diagonal" closing><Title close/></Reveal></Sequence>
     <Audio src={staticFile('projects/ember-studio.m4a')}/>
   </AbsoluteFill>;

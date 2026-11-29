@@ -4,10 +4,11 @@ import ActionIcon from "@/frontend/components/ActionIcon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Download, Eye, Star } from "lucide-react";
+import { ArrowUpRight, Download, Eye, Moon, Star, Sun } from "lucide-react";
 import MediaPreview from "@/frontend/components/MediaPreview";
 import { scrollToTarget } from "@/frontend/lib/hashScroll";
 import { mediaSource } from "@/frontend/lib/media";
+import { applySiteTheme, SITE_THEME_KEY } from "@/frontend/lib/site-theme";
 
 const LINKS = [
   { href: "/", label: "Beranda" },
@@ -23,11 +24,34 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
   const [open, setOpen] = useState(false);
   const [hash, setHash] = useState("");
   const [resumePreview, setResumePreview] = useState(false);
+  const [lightTheme, setLightTheme] = useState(false);
   const header = useRef(null);
   const menuButton = useRef(null);
   const pathname = usePathname();
   const resumeUrl = mediaSource(cvUrl);
   const hasResume = Boolean(resumeUrl);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      let light = document.documentElement.dataset.theme === "light";
+      try { light = localStorage.getItem(SITE_THEME_KEY) === "light"; } catch {}
+      applySiteTheme(light ? "light" : "dark");
+      setLightTheme(light);
+    };
+    const receiveTheme = (event) => {
+      if (event.key === SITE_THEME_KEY || event.key === null) syncTheme();
+    };
+    window.addEventListener("storage", receiveTheme);
+    syncTheme();
+    return () => window.removeEventListener("storage", receiveTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applySiteTheme(theme);
+    setLightTheme(theme === "light");
+    try { localStorage.setItem(SITE_THEME_KEY, theme); } catch {}
+  };
 
   useEffect(() => {
     let frame = 0;
@@ -181,7 +205,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
   return (
     <header ref={header} data-menu-open={open} className="site-header fixed left-0 right-0 top-3 z-50 flex justify-center px-4 sm:top-4 sm:px-4">
       <nav aria-label="Navigasi utama" className="site-nav glass glass-float flex w-full max-w-7xl items-center justify-between gap-3 rounded-[1.75rem] px-2.5 py-1.5 sm:px-3 sm:py-2.5 lg:rounded-full lg:px-4 lg:py-2 xl:px-5">
-        <Link href="/" prefetch={false} onClick={handleBrandClick} className="flex min-w-0 shrink-0 items-center gap-2.5 lg:min-w-[7rem]">
+        <Link href="/" prefetch={false} onClick={handleBrandClick} className="flex min-w-0 shrink-0 items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-paper sm:h-9 sm:w-9">
             <img
               src="/icon.svg"
@@ -193,7 +217,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           <span className="block max-w-[7rem] truncate font-display text-sm font-semibold text-ink sm:max-w-[10rem] lg:max-w-[8.5rem]">{brandName}</span>
         </Link>
 
-        <ul className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex xl:gap-1.5">
+        <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 min-[1360px]:flex 2xl:gap-1">
           {LINKS.map((link) => (
             <li key={link.href}>
               <Link
@@ -201,7 +225,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
                 prefetch={false}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 onClick={(event) => handleNavClick(event, link.href)}
-                className={`block rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-2.5 2xl:px-3.5 ${
+                className={`block whitespace-nowrap rounded-full px-1.5 py-2 text-[.82rem] font-medium transition 2xl:px-2 ${
                   isActive(link.href)
                     ? "bg-ink text-paper"
                     : "text-muted hover:bg-surface/70 hover:text-ink"
@@ -213,7 +237,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           ))}
         </ul>
 
-        <div className="hidden shrink-0 items-center gap-1.5 xl:flex xl:gap-2.5">
+        <div className="hidden shrink-0 items-center gap-1.5 min-[1360px]:flex 2xl:gap-2.5">
           <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
             {renderResumeControls(true)}
           </div>
@@ -234,13 +258,23 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
           </Link>
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[1360px]:ml-0">
+          <button
+            type="button"
+            className="theme-toggle glass-pill flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition"
+            onClick={toggleTheme}
+            aria-label="Mode terang"
+            aria-pressed={lightTheme}
+            title={lightTheme ? "Gunakan mode gelap" : "Gunakan mode terang"}
+          >
+            {lightTheme ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+          </button>
           <div id="language-control" className="relative" />
           <button
             ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/70 text-ink xl:hidden"
+            className="menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper/70 text-ink min-[1360px]:hidden"
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -251,7 +285,7 @@ export default function Navbar({ brandName = "Jay Szrs", cvUrl = "" }) {
       </nav>
 
       {open && (
-        <div id="mobile-navigation" className="mobile-navigation glass-strong glass-float absolute top-20 max-h-[calc(100svh-7rem)] w-[calc(100%-2rem)] max-w-[40rem] overflow-y-auto rounded-3xl p-3 xl:hidden">
+        <div id="mobile-navigation" className="mobile-navigation glass-strong glass-float absolute top-20 max-h-[calc(100svh-7rem)] w-[calc(100%-2rem)] max-w-[40rem] overflow-y-auto rounded-3xl p-3 min-[1360px]:hidden">
           <ul className="flex flex-col gap-1">
             {LINKS.map((link) => (
               <li key={link.href}>

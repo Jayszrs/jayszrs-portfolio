@@ -81,7 +81,7 @@ function strand(points, direction, view, tilt) {
     const progress = sample / segments;
     const taper = Math.min(1, (1 - progress) / .18);
     const bend = Math.sin(Math.PI * progress);
-    const twist = direction === -1 ? .3 + .24 * bend : .62 + .35 * bend;
+    const twist = direction === -1 ? .37 + .22 * bend : .45 + .25 * bend;
     return {
       x: view.x + curve(points, index, t, "x") * view.scale,
       y: topPadding + view.y + curve(points, index, t, "y") * view.scale,

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "motion/jay-landscape/src/studio-film.css"
+        ],
+        "createdAt": "2026-11-29T03:53:23.613Z",
+        "reason": "Agent: the 3px rule marks timed click and result captions in a video demo; the caption has no card surface and is not an interactive UI element."
+      }
+    ]
+  }
+}
