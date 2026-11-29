@@ -211,8 +211,26 @@ body {
   padding: 0;
   overflow: visible;
 }
-.lanyard-stage:not([data-physics])::before, .lanyard-stage:not([data-physics])::after { content: ""; position: absolute; top: 0; left: calc(50% - 26px); width: 18px; height: 105px; background: linear-gradient(90deg, #7a290f, #f16a38 48%, #81290f); }
-.lanyard-stage:not([data-physics])::after { left: calc(50% + 8px); }
+.lanyard-stage:not([data-physics])::before,
+.lanyard-stage:not([data-physics])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 142px;
+  border-radius: 10px;
+  transform-origin: bottom center;
+}
+.lanyard-stage:not([data-physics])::before {
+  left: calc(50% - 8px);
+  transform: rotate(-14deg);
+  background: linear-gradient(#67362a, #281b17);
+}
+.lanyard-stage:not([data-physics])::after {
+  left: calc(50% - 7px);
+  transform: rotate(14deg);
+  background: linear-gradient(#a9482b, #ee6237 50%, #a5371d);
+}
 .lanyard-rope { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
 .lanyard-stage[data-physics] .lanyard-rope { visibility: visible; }
 .lanyard-stage[data-physics] .lanyard-badge { left: 0; top: 0; }
@@ -223,29 +241,26 @@ body {
 .lanyard-badge {
   position: absolute;
   left: 50%;
-  top: 100px;
+  top: 187px;
   isolation: isolate;
   aspect-ratio: 0.7;
   margin: 0;
   transform: translateX(-50%) rotate(-3deg);
-  width: min(270px, calc(100% - 56px));
+  width: min(222px, calc(100% - 66px));
   flex-shrink: 0;
   padding: 0;
-  border-radius: 1rem;
-  border: 1px solid #e4aa89d0;
-  background: linear-gradient(143deg, #fff7eae0 1%, #7f57487a 35%, #d6a589d0 66%, #ffddc9e6 100%);
+  border-radius: 12px;
+  border: 1px solid #94887b;
+  background: linear-gradient(141deg, #211f1d 19%, #131212 58%, #292524);
   transform-origin: 50% -48px;
   touch-action: none;
   cursor: grab;
-  box-shadow: inset 0 0 0 2px #fff9, 0 2px 0 #a27563, 0 6px 10px #090402c0, 12px 31px 70px -23px #000;
+  box-shadow: inset 0 1px 1px #ffead166, 2px 3px 0 #25201e, 0 8px 14px #070302b7, 15px 28px 55px -21px #000;
 }
 .lanyard-badge:active { cursor: grabbing; }
 .lanyard-badge { touch-action: none; user-select: none; -webkit-user-select: none; }
 .lanyard-badge img { -webkit-user-drag: none; }
-.lanyard-rope { overflow: visible; }
-.lanyard-fabric { filter: drop-shadow(1px 2px 1px #120602c0); }
-.lanyard-fabric--back { filter: brightness(.68) drop-shadow(2px 2px 1px #120602c0); }
-.lanyard-loop { transform: translateX(50%); transform-box: view-box; filter: brightness(.77) drop-shadow(1px -2px 1px #120602a8); }
+.lanyard-rope { overflow: visible; filter: drop-shadow(1px 0 0 #ff956e60) drop-shadow(3px 6px 4px #080302a0); }
 .mouse-scroll-track { cursor: grab; touch-action: pan-x pan-y; }
 .mouse-scroll-track[data-dragging="true"], .mouse-scroll-track[data-dragging="true"] * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .mouse-scroll-track[data-dragging="true"] { scroll-behavior: auto; }
@@ -254,9 +269,9 @@ body {
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 4px;
-  border: 1px solid #fff9;
-  border-radius: 13px;
+  inset: 3px;
+  border: 1px solid #e1cfba6b;
+  border-radius: 9px;
   pointer-events: none;
 }
 .lanyard-badge::after {
@@ -266,30 +281,27 @@ body {
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(126deg, #fff3 0%, transparent 24% 69%, #fff2 100%);
-  box-shadow: inset 2px 0 2px #fff7, inset -2px 0 2px #ffe0d19c, inset 0 -2px 3px #fff6;
+  box-shadow: inset 1px 0 1px #fff5, inset -1px 0 2px #fbbe9d62, inset 0 -2px 2px #fff3;
 }
 .badge-insert {
   position: absolute;
-  inset: 9px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #fff8f1 20%, #f0d0bc 100%);
-  box-shadow: 0 2px 4px #4a201a6e, inset 0 1px 0 #fff;
+  inset: 26px 7px 7px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #f7f1e9 32%, #dfd4c8 100%);
+  box-shadow: 0 1px 3px #08060687;
 }
-.lanyard-clasp { position: absolute; z-index: 6; top: -3.1rem; left: calc(50% - 1.1rem); width: 2.2rem; height: 4rem; filter: drop-shadow(3px 4px 2px #240b0873); pointer-events: none; }
-.lanyard-slot { position: absolute; top: 14px; left: calc(50% - 1.55rem); width: 3.1rem; height: .4rem; border: 1px solid #86655a76; border-radius: 1rem; background: linear-gradient(#422722a8, #fff5e4c9); box-shadow: inset 0 1px 2px #2309097d; }
-.badge-print-header { position: absolute; z-index: 2; inset: 2.4rem 1.2rem auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #73513b; font-size: 10px; font-weight: 600; }
-.badge-print-header img { border-radius: 7px; }
-.badge-traces { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); color: #c29672; opacity: 0.7; pointer-events: none; }
-.badge-portrait { position: absolute; inset: 4rem 0 5rem; overflow: hidden; mask-image: linear-gradient(#000 65%, transparent 100%); -webkit-mask-image: linear-gradient(#000 65%, transparent 100%); }
-.badge-portrait--cutout { inset-inline: 0.5rem; }
+.lanyard-clasp { position: absolute; z-index: 6; top: -49px; left: calc(50% - 18px); width: 36px; height: 61px; filter: drop-shadow(2px 4px 2px #000a); pointer-events: none; }
+.lanyard-slot { position: absolute; z-index: 2; top: 10px; left: calc(50% - 19px); width: 38px; height: 7px; border: 1px solid #8e83797a; border-radius: 9px; background: #0a0909; box-shadow: 0 1px 0 #fff4, inset 0 1px 2px #000; }
+.badge-print-header { position: absolute; z-index: 2; inset: 34px 16px auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: #513629; font-size: 10px; font-weight: 700; }
+.badge-print-header img { width: 20px; height: 20px; border-radius: 5px; }
+.badge-portrait { position: absolute; inset: 63px 13px 88px; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 25% 8%, #d68556, #85371e 50%, #301e19 95%); }
+.badge-portrait--cutout img { object-position: center 100%; }
 .badge-portrait--duo img { object-fit: cover; object-position: center top; }
 .badge-portrait--original img { object-fit: cover; object-position: center 30%; }
-.badge-identity { position: absolute; z-index: 3; bottom: 2.7rem; left: 1rem; right: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; }
-.badge-name { max-width: 15rem; color: #35231a; font-size: 19px; font-weight: 750; line-height: 1.22; letter-spacing: -0.025em; }
-.badge-role { max-width: 15rem; color: #73513b; font-size: 10px; font-weight: 600; line-height: 1.4; }
-.badge-signature { order: -1; margin-bottom: .2rem; border-radius: 3px; padding: .12rem .45rem .25rem; color: #fff; background: #1c110c; font-size: 22px; font-style: italic; font-weight: 650; line-height: 1; letter-spacing: -.04em; transform: rotate(-5deg); }
-.badge-print-footer { position: absolute; bottom: 1.1rem; left: 1.3rem; right: 1.3rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-top: 1px solid #e1c7b0; padding-top: 0.45rem; color: #73513b; font-size: 8px; font-weight: 500; }
+.badge-identity { position: absolute; z-index: 3; bottom: 37px; left: 13px; right: 13px; display: grid; align-content: start; gap: 4px; }
+.badge-name { color: #211a17; font-size: 16px; font-weight: 800; line-height: 1.12; letter-spacing: -.04em; }
+.badge-role { color: #603e30; font-size: 9px; font-weight: 650; line-height: 1.3; }
+.badge-print-footer { position: absolute; bottom: 13px; left: 13px; right: 13px; display: flex; justify-content: space-between; gap: 4px; border-top: 1px solid #b5a296; padding-top: 5px; color: #563b2d; font-size: 7px; font-weight: 650; }
 .lanyard-help { position: absolute; bottom: 1px; margin: 0; font-size: 11px; color: rgb(var(--color-muted)); }
 .lanyard-photo { animation: portrait-in 0.45s ease both; }
 @keyframes portrait-in { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
@@ -521,7 +533,7 @@ html[data-dialog-open="true"] .animate-pulse, html[data-dialog-open="true"] .lan
 }
 @media (prefers-reduced-motion: reduce) { .action-button, .instagram-photo img, .photo-expand { transition: none; } .action-button:active, .instagram-photo:hover img { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .journey-card { transform: none; } .journey-rail span { transform: none; } }
-@media (prefers-reduced-transparency: reduce) { .lanyard-fabric { filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .lanyard-rope { filter: none; } }
 .certificate-logo { box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); transition: transform .2s ease; }
 .certificate-logo:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -10px rgb(var(--grid-line) / 0.4); }
 .certificate-logo:focus-visible { outline: 2px solid rgb(var(--color-ink)); outline-offset: 3px; }

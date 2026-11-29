@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { createLanyardPhysics, ropePath, ribbonPath, fitLanyardView } from "./lanyard-physics.cjs";
 
-export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, enabled, reduced, onDragChange }) {
+export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdge, rightEdge, loop, enabled, reduced, onDragChange }) {
   const controller = useRef(null);
   const mode = useRef({ enabled, reduced });
   const dragCallback = useRef(onDragChange);
@@ -31,8 +31,13 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       ropePoints[0] = { x: (measuredWidth / 2 - view.x) / view.scale, y: -view.y / view.scale };
       const d = ropePath(ropePoints);
       rope.current?.setAttribute("d", d);
-      leftEdge.current?.setAttribute("d", ribbonPath(ropePoints, 1, view.scale));
-      rightEdge.current?.setAttribute("d", ribbonPath(ropePoints, -1, view.scale));
+      const halfOpening = Math.min(42, measuredWidth * .135);
+      const anchor = measuredWidth / 2;
+      leftEdge.current?.setAttribute("d", ribbonPath(ropePoints, 1, view.scale, halfOpening));
+      rightEdge.current?.setAttribute("d", ribbonPath(ropePoints, -1, view.scale, halfOpening));
+      const left = anchor - halfOpening;
+      const right = anchor + halfOpening;
+      loop.current?.setAttribute("d", `M${left} 4 V0 C${left} -${halfOpening * 1.35} ${right} -${halfOpening * 1.22} ${right} 0 V4`);
       card.style.transform = `translate3d(${view.x + pose.hook.x * view.scale - pose.cardWidth / 2}px,${view.y + pose.hook.y * view.scale + pose.attachment}px,0) scale(${view.scale}) rotate(${pose.angle}deg)`;
       const state = pose.dragging ? "dragging" : pose.sleeping ? "resting" : "swinging";
       if (root.dataset.physics !== state) root.dataset.physics = state;
@@ -64,7 +69,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       stop();
       pointer = null;
       dragCallback.current?.(false);
-      const cardWidth = Math.max(170, Math.min(270, width * 0.7, width - 80));
+      const cardWidth = Math.max(146, Math.min(222, width * .64, width - 66));
       card.style.width = `${cardWidth}px`;
       simulation = createLanyardPhysics({ width, height, cardWidth, cardHeight: cardWidth / 0.7, initialSwing: !mode.current.reduced });
       draw(true); wake();
@@ -124,7 +129,7 @@ export default function useLanyardPhysics({ stage, badge, rigging, rope, leftEdg
       card.removeEventListener("keydown", key);
       window.removeEventListener("blur", release);
     };
-  }, [stage, badge, rigging, rope, leftEdge, rightEdge]);
+  }, [stage, badge, rigging, rope, leftEdge, rightEdge, loop]);
 
   useEffect(() => {
     const dragging = controller.current?.isDragging();

@@ -5,7 +5,7 @@ const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 function createLanyardPhysics({ width, height, cardWidth, cardHeight, initialSwing = true }) {
   const anchor = { x: width / 2, y: 0 };
   const attachment = 48;
-  const ropeLength = clamp(height - cardHeight - 90, 120, 185);
+  const ropeLength = clamp(height - cardHeight - 90, 143, 252);
   const badgeLink = cardHeight / 2 + attachment;
   const segmentCount = 10;
   const lengths = Array(segmentCount).fill(ropeLength / segmentCount).concat(badgeLink);
@@ -169,9 +169,13 @@ function ropePath(points, offset = 0) {
   return `${result} L${last.x.toFixed(2)},${last.y.toFixed(2)}`;
 }
 
-function ribbonPath(points, side, scale = 1) {
-  const shifted = offsetRopePoints(points, (position) => side * 18 * (1 - position) ** .8);
-  shifted[0] = { x: points[0].x - side * 18 / scale, y: points[0].y };
+function ribbonPath(points, side, scale = 1, halfOpening = 18) {
+  const shifted = offsetRopePoints(points, (position) => {
+    const taper = 1 - position;
+    const curve = taper ** 1.3 + .65 * Math.sin(Math.PI * position) * taper;
+    return side * halfOpening * curve;
+  });
+  shifted[0] = { x: points[0].x - side * halfOpening / scale, y: points[0].y };
   return ropePath(shifted);
 }
 
